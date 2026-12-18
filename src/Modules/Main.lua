@@ -14,6 +14,7 @@ local m_sin = math.sin
 local m_cos = math.cos
 local m_pi = math.pi
 
+LoadModule("Modules/ChineseText")
 LoadModule("GameVersions")
 LoadModule("Modules/Common")
 LoadModule("Modules/CalcFormat")
@@ -218,10 +219,10 @@ function main:Init()
 	self.anchorMain.y = function()
 		return self.screenH - 4
 	end
-	self.controls.options = new("ButtonControl"):ButtonControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, 0, 68, 20 }, "Options", function()
+	self.controls.options = new("ButtonControl"):ButtonControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, 0, 68, 20 }, "设置", function()
 		self:OpenOptionsPopup()
 	end)
-	self.controls.about = new("ButtonControl"):ButtonControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 72, 0, 68, 20 }, "About", function()
+	self.controls.about = new("ButtonControl"):ButtonControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 72, 0, 68, 20 }, "关于", function()
 		self:OpenAboutPopup()
 	end)
 	self.controls.applyUpdate = new("ButtonControl"):ButtonControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, -24, 140, 20 }, "^x50E050Update Ready", function()
@@ -237,18 +238,18 @@ function main:Init()
 		return not launch.devMode and (not launch.updateAvailable or launch.updateAvailable == "none")
 	end
 	self.controls.checkUpdate.label = function()
-		return launch.updateCheckRunning and launch.updateProgress or "Check for Update"
+		return launch.updateCheckRunning and launch.updateProgress or "检查更新"
 	end
 	self.controls.checkUpdate.enabled = function()
 		return not launch.updateCheckRunning
 	end
 	self.controls.forkLabel = new("LabelControl"):LabelControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 148, -26, 0, 16 }, "")
 	self.controls.forkLabel.label = function()
-		return "^8PoB Community Fork"
+		return "^8PoB 简体中文版"
 	end
 	self.controls.versionLabel = new("LabelControl"):LabelControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 148, -2, 0, 16 }, "")
 	self.controls.versionLabel.label = function()
-		return "^8Version: "..launch.versionNumber..(launch.versionBranch == "dev" and " (Dev)" or launch.versionBranch == "beta" and " (Beta)" or "")
+		return "^8版本 "..launch.versionNumber..(launch.versionBranch == "dev" and " (Dev)" or launch.versionBranch == "beta" and " (Beta)" or "")
 	end
 	self.controls.devMode = new("LabelControl"):LabelControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, -26, 0, 20 }, colorCodes.NEGATIVE .. "Dev Mode")
 	self.controls.devMode.shown = function()
@@ -303,8 +304,8 @@ the "Releases" section of the GitHub page.]])
 end
 
 function main:DetectUnicodeSupport()
-	-- PoeCharm has utf8 global that normal PoB doesn't have
-	self.unicode = type(_G.utf8) == "table"
+	-- Our renderer and UTF-8 edits also work without a global utf8 table.
+	self.unicode = type(_G.utf8) == "table" or launch.chineseRenderer
 	if self.unicode then
 		ConPrintf("Unicode support detected")
 	end

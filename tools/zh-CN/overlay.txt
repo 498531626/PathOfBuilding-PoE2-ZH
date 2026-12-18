@@ -1,0 +1,12 @@
+Classes/EditControl.lua
+Modules/Main.lua
+Modules/BuildList.lua
+Modules/BuildListHelpers.lua
+Modules/Build.lua
+Modules/ChineseText.lua
+Localization/zh-16.png
+Localization/zh-24.png
+Localization/OFL.txt
+Classes/GemSelectControl.lua
+Classes/PathControl.lua
+Localization/GemNames.lua

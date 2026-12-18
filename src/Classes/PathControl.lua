@@ -27,7 +27,7 @@ function PathClass:SetSubPath(subPath, noUndo)
 	end
 	self.subPath = subPath
 	self.folderList = {
-		{ label = self.baseName, path = "" },
+		{ label = self.baseName == "Builds" and "构建" or self.baseName, path = "" },
 	}
 	for folder, endIndex in subPath:gmatch("([^/]+)()") do
 		t_insert(self.folderList, { label = folder, path = subPath:sub(1, endIndex) })
