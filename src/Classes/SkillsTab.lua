@@ -1627,7 +1627,7 @@ function SkillsTabClass:SetDisplayGroup(socketGroup)
 		self:ProcessSocketGroup(socketGroup)
 
 		-- Update the main controls
-		self.controls.groupLabel:SetText(socketGroup.label)
+		self.controls.groupLabel:SetText(socketGroup.label or "")
 		for set = 1, 3 do
 			self.controls["set" .. set .. "Enabled"].state = socketGroup["set" .. set]
 		end

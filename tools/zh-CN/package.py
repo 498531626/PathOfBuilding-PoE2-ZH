@@ -16,6 +16,8 @@ def compile_updater(folder,tag):
     test=folder/'updater-tests.exe'
     subprocess.run(args+['/main:Checks','/out:'+str(test),HERE/'Updater.cs',HERE/'updater-test.cs'],check=True)
     subprocess.run([test],check=True)
+    full=folder/'upgrade-tests.exe'
+    subprocess.run(args+['/main:UpgradeTest','/out:'+str(full),HERE/'Updater.cs',HERE/'upgrade-test.cs'],check=True)
     updater=folder/f'Update-{tag}.exe'
     subprocess.run(args+['/target:winexe','/out:'+str(updater),HERE/'Updater.cs'],check=True)
     return updater
@@ -45,6 +47,7 @@ def package(source,output):
             if z.testzip() or b'probe.log' in z.read('Launch.lua'): raise ValueError('Invalid portable ZIP')
             for name in overlay:
                 if z.read(name)!=(SRC/name).read_bytes(): raise ValueError(name)
+        subprocess.run([Path(temp)/"upgrade-tests.exe",staged],check=True)
         staged.replace(target)
     checksum=digest(target)
     target.with_suffix('.zip.sha256').write_text(f'{checksum}  {target.name}\n',encoding='ascii')

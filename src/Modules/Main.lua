@@ -112,7 +112,7 @@ function main:Init()
 	self.slotOnlyTooltips = true
 	self.migrateAugments = true
 	self.notSupportedModTooltips = true
-	self.notSupportedTooltipText = " ^8(Not supported in PoB yet)"
+	self.notSupportedTooltipText = " ^8（原版暂不支持计算）"
 	--self.showPublicBuilds = true
 	self.showFlavourText = true
 	self.showAnimations = true

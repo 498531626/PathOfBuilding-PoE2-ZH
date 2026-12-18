@@ -21,4 +21,5 @@ Classes/NotableDBControl.lua
 Classes/ItemDBControl.lua
 Classes/Tooltip.lua
 Classes/GemTooltip.lua
+Classes/SkillsTab.lua
 Classes/ItemsTab.lua

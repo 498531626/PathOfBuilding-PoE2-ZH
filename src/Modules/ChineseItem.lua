@@ -15,11 +15,11 @@ local function shape(s)
 end
 -- Upstream's item reader replaces non-ASCII bytes with '?'. Opaque unsupported
 -- lines survive a round trip through the English client without becoming stats.
-local function preserve(s)
-	return "CNZ"..s:gsub(".",function(ch) return ("%02X"):format(ch:byte()) end).."ZNC"
+local function preserve(s,unsupported)
+	return (unsupported and "CNZU" or "CNZ")..s:gsub(".",function(ch) return ("%02X"):format(ch:byte()) end).."ZNC"
 end
 local function convert(raw)
-	if not raw or not raw:find("稀有度",1,true) then return raw end
+	if not raw or not raw:find("稀有度",1,true) or raw:match("^Rarity:") then return raw end
 	if #raw > 65536 then return nil,"装备文本过长" end
 	local parts = {}
 	for block in (raw:gsub("\r",""):gsub("：",":").."--------"):gmatch("(.-)%-%-%-%-%-%-%-%-") do
@@ -31,7 +31,7 @@ local function convert(raw)
 	local base, title, best
 	for cn, en in pairs(bases) do
 		if en and data.itemBasesByName[en] and #cn > (best or 0) then
-			local at = name:find(cn,1,true)
+			local at = rank=="MAGIC" and name:find(cn,1,true) or name:sub(-#cn)==cn and #name-#cn+1
 			if at and (rank=="MAGIC" or at+#cn>#name) then
 				base, title, best = en, trim(name:sub(1,at-1)), #cn
 			end
@@ -48,6 +48,7 @@ local function convert(raw)
 		s=trim(s)
 		if s=="" then return end
 		if s=="已腐化" then out[#out+1]="Corrupted" return end
+		if s:find("^未鉴定") then out[#out+1]="Unidentified" return end
 		local line = trim(s:gsub("(%d)%s*%([+-]?[%d%.]+%s*%-%s*[+-]?[%d%.]+%)","%1"):gsub("%(implicit%)",""))
 		local en=L.modToEnglish(line)
 		if en then
@@ -60,6 +61,7 @@ local function convert(raw)
 		end
 		-- The chat or a web page may have flattened multiple lines.
 		for i in line:gmatch("()%s+") do
+			if #line>1500 then break end
 			if L.modToEnglish(line:sub(1,i-1)) and L.modToEnglish(line:sub(i+1)) then
 				add(line:sub(1,i-1),forced)
 				add(line:sub(i+1),forced)
@@ -67,7 +69,7 @@ local function convert(raw)
 			end
 		end
 		missing[#missing+1]=s
-		mods[#mods+1]=preserve(s)
+		mods[#mods+1]=preserve(s,en~=nil)
 	end
 	local quality = 0
 	for i=2,#parts do

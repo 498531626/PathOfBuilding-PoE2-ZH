@@ -14,6 +14,7 @@ end
 
 local function addDescriptionLine(tooltip, build, statSet, line, stat, index, colorCode)
 	local fontSizeBig = getFontSizes()
+	line = launch.zh.pending(line)
 	local source = statSet.statMap[stat] or build.data.skillStatMap[stat]
 	local bg = (index % 2 == 0) and "GemHoverModBg" or nil
 	if source then

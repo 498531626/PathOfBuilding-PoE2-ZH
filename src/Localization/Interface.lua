@@ -587,4 +587,13 @@ return {
 	["Label"] = "标签",
 	["No changes from allocating this node."] = "分配此节点不会改变当前计算结果。",
 	["(Not supported in PoB yet)"] = "（原版暂不支持计算）",
+	["Tip: Press Ctrl+D in the Items tab to disable the display of stat differences."] = "在物品页按 Ctrl+D 隐藏属性差异。",
+	["Tip: Press Ctrl+D in the Items tab to enable the display of stat differences."] = "在物品页按 Ctrl+D 显示属性差异。",
+	["Tip: Press Ctrl+D to enable the display of stat differences."] = "按 Ctrl+D 显示属性差异。",
+	["Tip: Hold Shift to display a tooltip for the granted skill"] = "按住 Shift 查看所获技能的说明",
+	["Unallocating this node will give you:"] = "取消分配此节点后：",
+	["Unallocating this node and all nodes depending on it will give you:"] = "取消分配此节点及所有依赖节点后：",
+	["Reallocating this node will give you:"] = "重新分配此节点后：",
+	["This node is granted by an item. Removing it will give you:"] = "此节点由装备提供，移除后：",
+	["Ok"] = "确定",
 }

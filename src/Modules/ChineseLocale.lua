@@ -6,7 +6,7 @@ local L = { db = db, gems = gems }
 local function lookup(s)
 	if s:match("^%u%u+$") and #s>3 then s=s:sub(1,1)..s:sub(2):lower() end
 	return gems[s] or ui[s] or db.areas[s] or db.bases[s] or db.unique[s] or db.classes[s] or db.passives[s]
-		or db.tags[s] or db.keywords[s] or db.descriptions[s] or db.stats[s]
+		or db.treeStats[s] or db.tags[s] or db.keywords[s] or db.descriptions[s] or db.stats[s]
 end
 
 local reverse, ambiguous = {}, {}
@@ -60,6 +60,12 @@ local function phrase(s)
 	if points then return "需要 "..points.." 点" end
 	local level = s:match("^(%d+) %(level from gem%)$")
 	if level then return level.."（宝石等级）" end
+	local equip=s:match("^Equipping this item in (.-) will give you:")
+	local remove=s:match("^Removing this item from (.-) will give you:")
+	if equip or remove then
+		local slot=equip or remove
+		return (equip and "装备到" or "从")..(phrase(slot) or slot)..(equip and "后的变化：" or "移除后的变化：")
+	end
 	local status = s:match("^Is the enemy (.-)%?$")
 	if status and statuses[status] then return "敌人是否处于"..db.keywords[statuses[status]].."状态？" end
 	local chapter, n, area = s:match("^(%a+) (%d+): (.+)$")
@@ -68,7 +74,7 @@ local function phrase(s)
 	end
 	local from, to = s:match("^([%d%.]+) to ([%d%.]+)$")
 	if from then return from.." 至 "..to end
-	local value,unit=s:match("^([%+%-]?[%d%.]+) (.+)$")
+	local value,unit=s:match("^([%+%-]?[%d%.]+%%?) (.+)$")
 	if value then
 		if unit=="Warnings" then return value.." 条警告" end
 		if unit=="ms" then return value.." 毫秒" end
@@ -112,13 +118,15 @@ end
 function L.text(text)
 	if type(text) ~= "string" or not text:find("%a") or #text > 4096 then return text end
 	if cache[text] then return cache[text] end
+	local original = text
 	text = text:gsub("CNZ([0-9A-F]+)ZNC", function(hex)
 		if #hex%2 ~= 0 then return end
 		local value = hex:gsub("..",function(b) return string.char(tonumber(b,16)) end)
-		if value:find("[%c%^]") or not require("lua-utf8").len(value) then return end
+		local ok, n=pcall(require("lua-utf8").len,value)
+		if value:find("[%c]") or not ok or not n then return end
+		value=value:gsub("%^","＾")
 		return value
 	end)
-	local original = text
 	text = text:gsub(" per point%]", " 每点]"):gsub("%(FullDPS%)","（计入总每秒伤害）")
 	text = text:gsub("Is the enemy (%^x%x%x%x%x%x%x)(%a+)%?", function(color, status)
 		local id=statuses[status]
@@ -144,7 +152,7 @@ function L.search(s)
 end
 function L.pending(s)
 	local tr = L.text(s)
-	if tr == s and s:find("%a") and not s:find("[\128-\255]") then
+	if tr == s and s:find("%a%a") and not s:find("[\128-\255]") then
 		return s .. "（待翻译，译名未核实）"
 	end
 	return tr

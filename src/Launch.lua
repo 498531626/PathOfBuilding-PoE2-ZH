@@ -258,7 +258,7 @@ function launch:DownloadPage(url, callback, params)
 		ConPrintf("Downloading page at: %s", url)
 		local curl = require("lcurl.safe")
 		local easy = curl.easy()
-		easy:setopt(curl.OPT_CONNECTTIMEOUT, 15)
+		if url:match("^https://api%.github%.com/repos/498531626/") then easy:setopt(curl.OPT_TIMEOUT, 20) end
 		if requestHeader then
 			local header = {}
 			for s in requestHeader:gmatch("[^\r\n]+") do
@@ -325,7 +325,7 @@ function launch:ApplyUpdate(tag)
 	helper:close()
 	local ffi = require("ffi")
 	ffi.cdef("unsigned long __stdcall GetCurrentProcessId(void);")
-	SpawnProcess(path, tag.." "..self.zhHash.." "..tonumber(ffi.C.GetCurrentProcessId()))
+	SpawnProcess(path..".exe", tag.." "..self.zhHash.." "..tonumber(ffi.C.GetCurrentProcessId()))
 	Exit()
 end
 

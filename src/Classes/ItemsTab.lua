@@ -2026,7 +2026,12 @@ function ItemsTabClass:CreateDisplayItemFromRaw(itemRaw, normalise)
 		end
 		self:SetDisplayItem(newItem)
 		if missing and #missing > 0 then
-			main:OpenMessagePopup("部分词缀未计入", "^1结果可能不完整。以下词缀未计入计算：\n"..table.concat(missing,"\n"))
+			local summary={}
+			for i=1,math.min(6,#missing) do
+				local line=missing[i]:gsub("%^","＾")
+				summary[i]="^1"..launch.zh.wrap(line,16,580)[1]
+			end
+			main:OpenMessagePopup("部分词缀未计入", "^1有 "..#missing.." 行未计入计算，结果可能不完整。\n"..table.concat(summary,"\n").."\n完整原文见装备红字。")
 		end
 		return newItem, missing
 	end
@@ -4108,7 +4113,10 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 					end
 					for _ = 1, variantCount do
 						if modLine.extra and modLine.line:match("^CNZ") then
-							formattedModLine = "^1"..launch.zh.text(modLine.line).."（未计入计算，结果可能不完整）"
+							local reason = modLine.line:match("^CNZU") and "原版暂不支持" or "未识别"
+							formattedModLine = "^1"..launch.zh.text(modLine.line:gsub("^CNZU","CNZ")).."（"..reason.."，未计入计算，结果可能不完整）"
+						elseif formattedModLine and not modLine.extra and launch.zh.pending(modLine.line)~=modLine.line and launch.zh.text(modLine.line)==modLine.line then
+							formattedModLine = formattedModLine.."（译名待核）"
 						end
 						tooltip:AddLine(fontSizeBig, formattedModLine, "FONTIN SC", bg, modLine)
 					end

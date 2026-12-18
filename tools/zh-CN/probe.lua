@@ -11,7 +11,7 @@ local function log(txt)
  f:close()
 end
 function launch:CheckForUpdate() end
-local seen, captures, started = {}, {}, nil
+local seen, started, saved = {}, nil, nil
 local modes={"IMPORT","NOTES","CONFIG","TREE","SKILLS","ITEMS","CALCS","PARTY","COMPARE"}
 local originalFrame=launch.OnFrame
 function launch:OnFrame()
@@ -112,6 +112,7 @@ function launch:OnFrame()
     write('baseline-values.txt',table.concat(values,'\n'))
     log('outputs='..#values)
     if self.chineseRenderer then
+     assert(self.zh.text("+16 to Evasion Rating")=="+16 点闪避值","passive stat")
      local gem=build.skillsTab.gemSlots[1].nameSpec
      gem.sortCache={canSupport={},dps={}}
      gem:BuildList("Fireball")
@@ -182,7 +183,15 @@ function launch:OnFrame()
      assert(item.armourData.EnergyShield==199 and item.requirements.intMod==90 and #item.explicitModLines==5,"stats")
      assert(launch.zh.text(item.title)=="刺荆 圆顶盔","name")
      local partial,skipped=convert(helmet.."\n测试未知词缀 +999%")
-     local other=new("Item"):Item(partial)
+     local other=build.itemsTab:CreateDisplayItemFromRaw(helmet.."\n测试未知词缀 +999%",true)
+     assert(main.popups[1],"missing warning")
+     main:ClosePopup()
+     local warning={}
+     for _,line in ipairs(build.itemsTab.displayItemTooltip.lines) do
+      if line.text then warning[#warning+1]=line.text end
+     end
+     write("partial.txt",table.concat(warning,"\n"))
+     assert(table.concat(warning):find("^1测试未知词缀",1,true) and table.concat(warning):find("未计入计算",1,true),"missing red warning")
      assert(#skipped==1 and other.explicitModLines[6].extra and other.armourData.EnergyShield==199,"partial")
      assert(launch.zh.text(other.explicitModLines[6].line)==skipped[1],"preserve")
      local ring=convert("稀有度: 普通 双玉戒指 -------- +15% 火焰与冰霜抗性")
@@ -263,6 +272,7 @@ CNZE6B58BE8AF95ZNC
     local now=GetTime()
     if not started then started=now end
     if tab=="SKILLS" then
+     SetViewport()
      local ctrl=b.skillsTab.gemSlots[1].nameSpec
      ctrl.tooltip:Clear(true)
      ctrl:AddGemTooltip(b.skillsTab.socketGroupList[1].gemList[1],true)
@@ -309,7 +319,20 @@ CNZE6B58BE8AF95ZNC
     for k in pairs(seen) do leftover[#leftover+1]=k end
     table.sort(leftover)
     write("remaining.txt",table.concat(leftover,"\n"))
-    log('done')
+    saved=xml
+    local function change(s) return s:gsub("FourRing13a","FourRing13b"):gsub("Fire and Cold Resistances","Fire and Lightning Resistances") end
+    main:SetMode("BUILD",false,"Example",(change(saved)))
+   end
+  end
+  if frame==103 or frame==121 then
+   local out=main.modes.BUILD.calcsTab.mainOutput
+   log(("ring %d: %s %s %s"):format(frame,out.FireResist,out.ColdResist,out.LightningResist))
+   if frame==103 then
+    assert(out.FireResist==-5 and out.ColdResist==-50 and out.LightningResist==-35,"ring b")
+    main:SetMode("BUILD",false,"Example",(saved:gsub("FourRing13a","FourRing13c"):gsub("Fire and Cold Resistances","Cold and Lightning Resistances")))
+   else
+    assert(out.FireResist==-20 and out.ColdResist==-35 and out.LightningResist==-35,"ring c")
+    log("done")
     Exit()
    end
   end
