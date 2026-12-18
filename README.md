@@ -1,4 +1,12 @@
-# Path of Building 2 Community
+# Path of Building PoE2 简体中文汉化
+
+本仓库在 `localization` 分支维护简体中文版本。当前处于开发和验证阶段，尚未发布中文正式版。下方英文项目的下载链接指向英文原版。
+
+[开发进度与换机指南](docs/zh-CN/HANDOFF.md) · [开发计划与验收标准](docs/zh-CN/PLAN.md) · [项目工作约定](AGENTS.md) · [待核对的宝石名称](docs/zh-CN/gems-pending.json)
+
+专业术语以 [PoE2DB 简体中文站](https://poe2db.tw/cn/) 为依据。翻译与显示独立于构建数据，保留英文原版的内部标识和计算逻辑。
+
+## 英文上游项目说明
 ## Welcome to Path of Building 2, an offline build planner for Path of Exile 2!
 
 <p float="middle">
