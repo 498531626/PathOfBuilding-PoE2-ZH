@@ -83,6 +83,9 @@ def main():
     if '--prepare' in sys.argv:
         if os.environ.get('GITHUB_ACTIONS')!='true' or os.environ.get('GITHUB_REPOSITORY')!='498531626/PathOfBuilding-PoE2-ZH':
             raise RuntimeError('Use the disposable fork runner')
+        if git('ls-remote','--heads','origin','refs/heads/candidate/'+info[0]+'-zh.1'):
+            print('Candidate already exists. Skipping duplicate build.')
+            return
         prepare(info,Path(os.environ['RUNNER_TEMP']))
 
 if __name__=='__main__': main()

@@ -224,7 +224,7 @@ function main:Init()
 		self:OpenOptionsPopup()
 	end)
 	self.controls.about = new("ButtonControl"):ButtonControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 72, 0, 68, 20 }, "关于", function()
-		self:OpenAboutPopup()
+		self:OpenAboutPopup(1)
 	end)
 	self.controls.applyUpdate = new("ButtonControl"):ButtonControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, -24, 140, 20 }, "^x50E050发现新版", function()
 		self:OpenUpdatePopup()
@@ -646,9 +646,6 @@ function main:LoadSettings(ignoreBuild)
 				if node.attrib.showTitlebarName then
 					self.showTitlebarName = node.attrib.showTitlebarName == "true"
 				end
-				if node.attrib.betaTest then
-					self.betaTest = node.attrib.betaTest == "true"
-				end
 				if node.attrib.edgeSearchHighlight then
 					self.edgeSearchHighlight = node.attrib.edgeSearchHighlight == "true"
 				end
@@ -818,7 +815,6 @@ function main:SaveSettings()
 		thousandsSeparator = self.thousandsSeparator,
 		decimalSeparator = self.decimalSeparator,
 		showTitlebarName = tostring(self.showTitlebarName),
-		betaTest = tostring(self.betaTest),
 		edgeSearchHighlight = tostring(self.edgeSearchHighlight),
 		defaultGemQuality = tostring(self.defaultGemQuality or 0),
 		defaultItemQuality = tostring(self.defaultItemQuality or 20),
@@ -905,7 +901,6 @@ function main:OpenOptionsPopup(savedState)
 		thousandsSeparator = self.thousandsSeparator,
 		decimalSeparator = self.decimalSeparator,
 		showTitlebarName = self.showTitlebarName,
-		betaTest = self.betaTest,
 		edgeSearchHighlight = self.edgeSearchHighlight,
 		defaultGemQuality = self.defaultGemQuality or 0,
 		defaultItemQuality = self.defaultItemQuality or 20,
@@ -1068,11 +1063,6 @@ function main:OpenOptionsPopup(savedState)
 		"The default value is " .. tostring(defaultColorCodes.HIGHLIGHT:gsub('^(^)', '0')) .."\nIf updating while inside a build, please re-load the build after saving."
 
 	nextRow()
-	controls.betaTest = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 20 }, "^7Opt-in to weekly beta test builds:", function(state)
-		self.betaTest = state
-	end)
-
-	nextRow()
 	controls.edgeSearchHighlight = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 20 }, "^7Show search circles at viewport edge", function(state)
 		self.edgeSearchHighlight = state
 	end)
@@ -1208,7 +1198,6 @@ function main:OpenOptionsPopup(savedState)
 		controls.disableDevAutoSave.state = self.disableDevAutoSave
 	end
 
-	controls.betaTest.state = self.betaTest
 	controls.edgeSearchHighlight.state = self.edgeSearchHighlight
 	controls.titlebarName.state = self.showTitlebarName
 	--controls.showPublicBuilds.state = self.showPublicBuilds
@@ -1242,9 +1231,6 @@ function main:OpenOptionsPopup(savedState)
 		if self.mode == "LIST" then
 			self.modes.LIST:BuildList()
 		end
-		if not launch.devMode then
-			main:SetManifestBranch(self.betaTest and "beta" or "master")
-		end
 		SetDPIScaleOverridePercent(self.dpiScaleOverridePercent)
 		main:ClosePopup()
 		main:SaveSettings()
@@ -1261,7 +1247,6 @@ function main:OpenOptionsPopup(savedState)
 		self.thousandsSeparator = savedState.thousandsSeparator
 		self.decimalSeparator = savedState.decimalSeparator
 		self.showTitlebarName = savedState.showTitlebarName
-		self.betaTest = savedState.betaTest
 		self.edgeSearchHighlight = savedState.edgeSearchHighlight
 		self.defaultGemQuality = savedState.defaultGemQuality
 		self.defaultItemQuality = savedState.defaultItemQuality
@@ -1338,26 +1323,6 @@ function main:OpenOptionsPopup(savedState)
 	end
 end
 
-function main:SetManifestBranch(branchName)
-	local xml = require("xml")
-	local manifestLocation = "manifest.xml"
-	local localManXML = xml.LoadXMLFile(manifestLocation)
-	if not localManXML then
-		manifestLocation = "../manifest.xml"
-		localManXML = xml.LoadXMLFile(manifestLocation)
-	end
-	if localManXML and localManXML[1].elem == "PoBVersion" then
-		for _, node in ipairs(localManXML[1]) do
-			if type(node) == "table" then
-				if node.elem == "Version" then
-					node.attrib.branch = branchName
-				end
-			end
-		end
-	end
-	xml.SaveXMLFile(localManXML[1], manifestLocation)
-end
-
 function main:OpenUpdatePopup()
 	local changeList = {{height=24, "当前版本 "..launch.zhUpdate.version.."    新版本 "..launch.updateAvailable},
 		{height=22,"确认后关闭程序，下载并校验便携包。安装完成后自动重启。"}}
@@ -1408,7 +1373,7 @@ function main:OpenAboutPopup(helpSectionIndex)
 	local helpSections = { }
 	local helpSectionHeights = { }
 	do
-		local helpName = launch.devMode and "../help.txt" or "help.txt"
+		local helpName = "Localization/help.txt"
 		local helpFile = io.open(helpName, "r")
 		if helpFile then
 			helpFile:close()
@@ -1419,7 +1384,7 @@ function main:OpenAboutPopup(helpSectionIndex)
 						t_insert(helpList, { height = textSize / 2 })
 					end
 					t_insert(helpSections, { title = title, height = #helpList })
-					t_insert(helpList, { height = titleSize, "^7"..title.." ("..#helpSections..")" })
+					t_insert(helpList, { height = titleSize, "^7"..launch.zh.text(title).." ("..#helpSections..")" })
 				else
 					local dev = line:match("^DEV%[(.+)%]$")
 					if not ( dev and not launch.devMode ) then
@@ -1448,7 +1413,7 @@ function main:OpenAboutPopup(helpSectionIndex)
 				if sectionValues.title == "Contents" then
 					t_insert(helpList, (sectionValues.height + sectionIndex), { height = textSize, "^7 "})
 					for i, sectionValuesInner in ipairs(helpSections) do
-						t_insert(helpList, (sectionValues.height + i + sectionIndex), { height = textSize, "^7"..tostring(i)..". "..sectionValuesInner.title })
+						t_insert(helpList, (sectionValues.height + i + sectionIndex), { height = textSize, "^7"..tostring(i)..". "..launch.zh.text(sectionValuesInner.title) })
 					end
 				end
 				helpSections[sectionIndex].height = helpSections[sectionIndex].height + (contentsDone and (#helpSections + 1) or 0)
@@ -1474,9 +1439,9 @@ function main:OpenAboutPopup(helpSectionIndex)
 	controls.close = new("ButtonControl"):ButtonControl({ "TOPRIGHT", nil, "TOPRIGHT" }, { -10, 10, 50, 20 }, "Close", function()
 		self:ClosePopup()
 	end)
-	controls.version = new("LabelControl"):LabelControl(nil, { 0, 18, 0, 18 }, "^7Path of Building Community Fork v" .. launch.versionNumber)
-	controls.forum = new("LabelControl"):LabelControl(nil, { 0, 36, 0, 18 }, "^7Based on Openarl's Path of Building")
-	controls.github = new("ButtonControl"):ButtonControl(nil, { 0, 62, 480, 18 }, "^7GitHub page: ^x4040FFhttps://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2", function(control)
+	controls.version = new("LabelControl"):LabelControl(nil, { 0, 18, 0, 18 }, "^7Path of Building 简体中文版 " .. launch.zhUpdate.version)
+	controls.forum = new("LabelControl"):LabelControl(nil, { 0, 36, 0, 18 }, "^7基于 Openarl 和 Path of Building 社区项目")
+	controls.github = new("ButtonControl"):ButtonControl(nil, { 0, 62, 480, 18 }, "^7英文上游： ^x4040FFhttps://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2", function(control)
 		OpenURL("https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2")
 	end)
 	controls.verLabel = new("ButtonControl"):ButtonControl({ "TOPLEFT", nil, "TOPLEFT" }, { 10, 85, 100, 18 }, "^7Version history:", function()

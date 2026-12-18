@@ -22,4 +22,6 @@ Classes/ItemDBControl.lua
 Classes/Tooltip.lua
 Classes/GemTooltip.lua
 Classes/SkillsTab.lua
+Classes/ConfigTab.lua
+Localization/help.txt
 Classes/ItemsTab.lua

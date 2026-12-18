@@ -10,6 +10,7 @@ local function log(txt)
  f:write(tostring(txt),'\n')
  f:close()
 end
+local runCheck=launch.CheckForUpdate
 function launch:CheckForUpdate() end
 local seen, started, saved = {}, nil, nil
 local modes={"IMPORT","NOTES","CONFIG","TREE","SKILLS","ITEMS","CALCS","PARTY","COMPARE"}
@@ -98,7 +99,17 @@ function launch:OnFrame()
    end
    if frame==23 then TakeScreenshot() end
   end
-  if frame==26 then main:SetMode("BUILD",false,"Sample") end
+  if self.zh and frame==25 then
+   SetDPIScaleOverridePercent(125)
+   main:OpenOptionsPopup()
+  end
+  if self.zh and frame==29 then main:ClosePopup() main:OpenAboutPopup(1) end
+  if self.zh and frame==32 then
+   main:ClosePopup()
+   log("help at 125% "..main.screenW.."x"..main.screenH)
+   SetDPIScaleOverridePercent(100)
+  end
+  if frame==33 then main:SetMode("BUILD",false,"Sample") end
   if frame==45 then
     local build=main.modes.BUILD
     log(main.mode)
@@ -148,6 +159,38 @@ function launch:OnFrame()
      release.prerelease=false
      release.assets[1].digest="bad"
      assert(not u.select(release))
+     local download=self.DownloadPage
+     self.DownloadPage=function(_,url,callback,opts)
+      assert(url=="https://api.github.com/repos/"..u.repo.."/releases/latest" and opts.strictSSL)
+      callback({},"offline")
+     end
+     runCheck(self,true)
+     assert(not self.updateAvailable and not self.updateErrMsg and not self.updateCheckRunning)
+     release.assets[1].digest="sha256:"..string.rep("3",64)
+     release.body="仅测试，不发布"
+     self.DownloadPage=function(_,url,callback)
+      callback({body=require("dkjson").encode(release)})
+     end
+     runCheck(self,true)
+     self.DownloadPage=download
+     assert(self.updateAvailable==tag and self.zhNotes==release.body,"update details")
+     main:OpenUpdatePopup()
+     main:ClosePopup()
+     local path=GetRuntimePath().."/Update-"..u.version..".exe"
+     local helper=io.open(path,"rb")
+     if helper then
+      helper:close()
+      local spawn,quit,called,exited=SpawnProcess,Exit
+      SpawnProcess=function(file,parameters)
+       called=file==path and parameters:find(tag.." "..string.rep("3",64),1,true)==1
+      end
+      Exit=function() exited=true end
+      self:ApplyUpdate(tag)
+      SpawnProcess,Exit=spawn,quit
+      assert(called and exited,"update invocation")
+      log("helper invocation passed (mock process)")
+     end
+     self.updateAvailable=nil
      log("update source passed")
      local convert=LoadModule("Modules/ChineseItem")
      local helmet=[[物品类别: 头盔
