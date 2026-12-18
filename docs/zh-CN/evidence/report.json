@@ -1,0 +1,43 @@
+{
+  "tag": "v0.26.0-zh.1",
+  "commit": "056d4b8dfc5f18e5714c10be496a1b3aa5ac2bc0",
+  "zipSha256": "2eb6f831174bcea45123cc813511da203114b632238629003dae31eb00e3b679",
+  "example.xml": {
+    "sha256": "e50a086a641e15c0bfeba996787e0ea55a9142205402b384cfe32ff23cc0167f"
+  },
+  "example.txt": {
+    "sha256": "194db40cf0305acf2d7f55412bb07e850b9d04ddd54587f30a469d7a7c2f666b"
+  },
+  "baseline-values.txt": {
+    "sha256": "44aff7bcaf644dca30317cb031d6a53ce33f5ae1deadafa8c4367e3311dbca07",
+    "numericFields": 637
+  },
+  "example-values.txt": {
+    "sha256": "54d6a2afc3ac82ade589b81889d98fde332aed379812ff7977546010a13def22",
+    "numericFields": 857
+  },
+  "en-xml": {
+    "reopened": true,
+    "leg1Identical": true,
+    "leg2Identical": true,
+    "numericDifferences": 0
+  },
+  "en-txt": {
+    "reopened": true,
+    "leg1Identical": true,
+    "leg2Identical": true,
+    "numericDifferences": 0
+  },
+  "zh-xml": {
+    "reopened": true,
+    "leg1Identical": true,
+    "leg2Identical": true,
+    "numericDifferences": 0
+  },
+  "zh-txt": {
+    "reopened": true,
+    "leg1Identical": true,
+    "leg2Identical": true,
+    "numericDifferences": 0
+  }
+}

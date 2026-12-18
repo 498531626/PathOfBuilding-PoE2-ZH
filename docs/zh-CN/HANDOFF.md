@@ -6,15 +6,17 @@
 
 | 项目 | 记录 |
 | --- | --- |
-| 当前状态 | 七阶段开发已启动。第一阶段完成基础渲染及编辑验证，第二、三阶段已接入首批宝石名称和部分界面。仍在开发中。 |
-| 个人 Fork | [498531626/PathOfBuilding-PoE2-ZH](https://github.com/498531626/PathOfBuilding-PoE2-ZH) |
-| 开发分支 | `localization`。在另一台电脑上拉取此分支接续汉化。 |
-| 英文基准 | [v0.26.0](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/tag/v0.26.0)，提交 `3d6df1a6600976d50131baa5698e606f31e51db5`。尚无汉化正式版。 |
-| 验证情况 | 代码 `b0b4af6f` 的 [Windows 实测记录与复现命令](VERIFICATION.md)。空白构建 637 项输出一致，另有火球与双玉戒指样例。 |
-| 下一步 | 验证真实输入法候选上屏和选区操作，复核 [91 条待核对宝石](gems-pending.json)，将术语覆盖扩展到天赋、装备、词缀及计算说明。 |
-| 正式发布 | 尚未批准任何版本。每个候选包须单独确认。 |
+| 当前状态 | 七个阶段均有实现与测试材料，仍有未验收项。详见[验收报告](VERIFICATION.md)。 |
+| 个人 Fork | [498531626/PathOfBuilding-PoE2-ZH](https://github.com/498531626/PathOfBuilding-PoE2-ZH)，公开仓库，跟踪英文正式版。 |
+| 开发分支 | `localization`，已测代码 `056d4b8d`。只在个人 Fork 工作，不向上游推送。 |
+| 英文基准 | [v0.26.0](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/tag/v0.26.0)，提交 `3d6df1a6600976d50131baa5698e606f31e51db5`。 |
+| 汉化候选 | `v0.26.0-zh.1`。管理员登录后在 [Releases](https://github.com/498531626/PathOfBuilding-PoE2-ZH/releases) 中查看未发布草稿。ZIP 的 SHA-256 为 `2eb6f831174bcea45123cc813511da203114b632238629003dae31eb00e3b679`。 |
+| 验证 | 用户提供的稀有头盔两种格式均识别五行属性，能量护盾 199。四条双向往返中 857 个数值无差异。整包本地升级、文件校验与模拟失败测试已通过。 |
+| 自动维护 | [最新工作流运行](https://github.com/498531626/PathOfBuilding-PoE2-ZH/actions/runs/50247223410)无新版，跳过构建。已停用继承的 10 个工作流，保留独立检查。[构建、复核、草稿、回滚说明](MAINTENANCE.md)。 |
+| 下一步 | 先查看[待核对清单](pending.json)和[宝石清单](gems-pending.json)，复查长下拉项、动态说明、未覆盖的装备类别与真实拼音输入。补测真实上游新版及在线升级，复核术语分发条件。 |
+| 正式发布 | 未批准、未发布。每次正式发布前都需所有者明确确认对应版本和已验收文件。 |
 
-**当前边界。** 已验证的宝石名称范围仅涉及选择器与检索。仍有英文界面。中文装备粘贴、复杂构建互通、汉化版更新与自动发布审核流程均待实现或验收。不要把测试目录作为发行包，测试脚本会自动退出。未经确认不要发布。
+**换机注意**　上面记录的源码提交用于复现本候选，开发应拉取分支最新提交以包含文档。只从 ZIP 解压试用，不从自动测试副本运行。不要将个人路径、登录信息或原始缓存随代码提交。
 
 ## 正常换机流程
 

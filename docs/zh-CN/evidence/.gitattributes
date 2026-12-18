@@ -1,0 +1,4 @@
+# Byte-for-byte exports from the upstream runtime, including whitespace-only XML lines.
+example.xml -text whitespace=-blank-at-eol
+example.txt -text
+example-values.txt -text
