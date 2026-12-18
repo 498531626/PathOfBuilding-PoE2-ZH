@@ -1,0 +1,91 @@
+name: PoE2 Chinese candidate
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 4 * * *'
+
+permissions:
+  contents: read
+concurrency:
+  group: zh-cn-stable
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == '498531626/PathOfBuilding-PoE2-ZH' && github.ref == 'refs/heads/localization'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      archive: ${{ steps.check.outputs.archive }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check stable release and prepare in isolation
+        id: check
+        shell: pwsh
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python tools/zh-CN/test_prepare.py -v
+          if ($LASTEXITCODE) { throw 'Scenario tests failed' }
+          python tools/zh-CN/prepare.py --prepare
+      - if: steps.check.outputs.version != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-files
+          path: ${{ runner.temp }}/review/
+          compression-level: 0
+          if-no-files-found: error
+      - if: failure()
+        shell: pwsh
+        run: |
+          git diff --name-only --diff-filter=U
+          '候选构建失败。检查合并冲突、PoE2DB 连接、官方包校验和运行日志。未发布。' >> $env:GITHUB_STEP_SUMMARY
+
+  draft:
+    needs: verify
+    if: needs.verify.outputs.version != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: reviewed-files
+          path: ${{ runner.temp }}/review
+      - name: Push candidate branch and create an unpublished draft only
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.verify.outputs.version }}
+          DIGEST: ${{ needs.verify.outputs.archive }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          tag="$VERSION-zh.1"
+          branch="candidate/$tag"
+          dir="$RUNNER_TEMP/review"
+          zip="$dir/PoB2-zh-CN-$tag.zip"
+          echo "$DIGEST  $zip" | sha256sum -c -
+          git fetch --no-tags https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2.git "refs/tags/$VERSION"
+          upstream=$(git rev-parse 'FETCH_HEAD^{commit}')
+          git bundle verify "$dir/candidate.bundle"
+          git fetch "$dir/candidate.bundle" "refs/heads/$branch:refs/heads/$branch"
+          test "$(git rev-parse "$branch^1")" = "$GITHUB_SHA"
+          test "$(git rev-parse "$branch^2")" = "$upstream"
+          git diff --exit-code "$GITHUB_SHA" "$branch" -- .github/workflows
+          git push origin "refs/heads/$branch"
+          gh release create "$tag" --draft --target "$branch" --title "$tag 简体中文" --notes-file "$dir/review.md" "$zip" "$zip.sha256"
+          cat "$dir/review.md" >> "$GITHUB_STEP_SUMMARY"
