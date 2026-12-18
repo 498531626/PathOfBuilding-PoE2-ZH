@@ -47,6 +47,8 @@
 
 **通过条件。** 输入「火球」和 `Fireball` 命中相同技能，界面和悬停说明均只显示中文。分别验证天赋、装备、技能的中英文检索。逐页检查常用窗口尺寸和缩放下的长文本、提示框与点击区域。把英文残留逐项归类，未匹配术语在出现处标明「待翻译」并可查看缺译或歧义原因。
 
+**执行。** 运行[汉化验收系统](AUDIT.md)，分别查看运行时、源码、数据和排版证据。校验通过仅说明指定样例运行成功。严格检查仍有阻断项时不能标记全量汉化完成。
+
 ### 4　导入中文装备并核对词缀
 
 **交付。** 用中文客户端复制的真实文本验证类别、稀有度、底材、固有与额外词缀。对照上游[装备格式](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/dev/src/Classes/Item.lua#L494-L513)和[词缀解析](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/dev/src/Modules/ModParser.lua#L5919-L5920)，把确认的条目和数值交给原计算逻辑，保留符号、单位、范围与条件。

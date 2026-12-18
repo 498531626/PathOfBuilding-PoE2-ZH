@@ -66,6 +66,22 @@ local function phrase(s)
 		v = substitute(s, db.stats)
 		if v then return v end
 	end
+	local pct = s:match("^([%d%.%-()]+%%) of base$")
+	if pct then return "基础值的 "..pct end
+	local seconds,uses = s:match("^([%d%.%-()]+) sec %(([%d%-()]+) uses%)$")
+	if seconds then return seconds.." 秒（可使用 "..uses.." 次）" end
+	local damage,dps = s:match("^(.-)%s*%(([%d%.]+) DPS%)$")
+	if dps then return damage.."（每秒伤害 "..dps.."）" end
+	local variant,n = s:match("^Variant: (.+) %((%d+) variants%)$")
+	if variant then return "版本："..(lookup(variant) or variant).."（共 "..n.." 种）" end
+	local title,class,used = s:match("^(.-) %(([^,]+), (%d+) points%)$")
+	if title and db.classes[class] then
+		return (title=="Default" and ui.Default or title).."（"..db.classes[class].."，"..used.." 点）"
+	end
+	local progress=s:match("^Act: Act (%d+)$")
+	if progress then return "章节：第"..progress.."幕" end
+	local act=s:match("^%(Act (%d+)%)$")
+	if act then return "（第"..act.."幕）" end
 	local shield = s:match("^Energy Shield: (%d+%%) of base Life$")
 	if shield then return "能量护盾：基础生命的 "..shield end
 	local source = s:match("^from (.+)$")

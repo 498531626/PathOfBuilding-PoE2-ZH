@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:">
+<title>PoB 2 · 汉化验收</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#162e36;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header{padding:25px 4%;background:#102d37;color:#eaf4f2;border-top:4px solid #52c6a8}
+h1{margin:0;font-size:24px} small{font-size:13px;opacity:.83}main{margin:22px 4%}
+header strong{color:#ffd496;margin-left:1em;font-size:17px}
+section{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0;align-items:center}
+input,button,select,a{padding:7px 11px;border:1px solid #ccd6da;border-radius:6px;background:white;color:#174c53;font:inherit}
+a{text-decoration:none;display:inline-block}button:hover,a:hover{background:#ebf7f2}button:disabled{opacity:.35}
+input{flex:1;min-width:210px}table{width:100%;background:white;border-collapse:collapse;table-layout:fixed}
+td,th{text-align:left;padding:11px;border-bottom:1px solid #e2e8ea;vertical-align:top;overflow-wrap:anywhere}
+th{background:#dbebe9;position:sticky;top:0}td:first-child{font-size:13px;color:#9a431f}
+td:nth-child(2){font-size:13px}td:last-child{text-align:right}
+td small{color:#4a676a;display:block}td a{padding:1px 6px;margin-top:4px}#stats{margin-top:12px}
+summary,button{cursor:pointer}#nav{justify-content:flex-end}#count{margin-right:auto}summary{color:#226c68}
+@media(max-width:760px){table{table-layout:auto}main{overflow-x:auto}td{min-width:125px}}
+</style>
+<header><h1>PoB 2 · 汉化验收 <small id="version"></small><strong id="verdict"></strong></h1>
+<div id="stats"></div><small>按同一类别、页面、数字模板归组。源码线索和布局风险需要复核。截图展示采集页面，提示文字由程序另行生成。</small></header>
+<main>
+<details><summary>查看采集范围、异常与页面截图</summary><p id="coverage"></p><section id="gallery"></section></details>
+<section><select id="status" aria-label="类型"></select><select id="kind" aria-label="采集方式"></select><select id="scope" aria-label="页面或模块"></select><select id="change" aria-label="与上次对比"></select>
+<input type="search" id="q" placeholder="搜索中文、英文、文件名或条目标识" aria-label="搜索"><button id="reset">重置</button></section>
+<section id="nav"><span id="count"></span><button id="prev">上一页</button><button id="next">下一页</button></section>
+<table><colgroup><col style="width:14%"><col style="width:24%"><col style="width:27%"><col style="width:29%"><col style="width:6%"></colgroup>
+<thead><tr><th>类别</th><th>页面与定位</th><th>原文样例</th><th>显示结果与线索</th><th>次数</th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<script type="application/json" id="data">__REPORT__</script>
+<script>
+const $=id=>document.getElementById(id),[types,d]=JSON.parse($('data').textContent);
+const changes={regression:'疑似退化',new:'新增',changed:'文字有变',existing:'已有',initial:'首轮'};
+const kinds={draw:'界面文字',label:'标签和按钮',option:'下拉项',hint:'悬停说明',tooltip:'详情提示',base:'装备底材',config:'配置选项',modifier:'词缀原文',variant:'版本名称',effect:'技能效果',source:'界面源码',candidate:'源码线索',fragment:'文案片段',overflow:'宽度',overlap:'重叠',bounds:'越界'};
+const names={LIST:'构建列表',IMPORT:'导入导出',NOTES:'笔记',CONFIG:'配置',TREE:'天赋',SKILLS:'技能',ITEMS:'物品',CALCS:'计算',PARTY:'组队',COMPARE:'对比',GEMS:'宝石',RARE:'稀有装备',UNIQUE:'传奇装备',BASE:'底材',EFFECTS:'技能数据',MONSTERS:'灵体和野兽',SOURCE:'源码',OPTIONS:'设置',HELP:'帮助',SAVE_AS:'另存为',LOADOUTS:'构建方案',SKILL_SETS:'技能方案',ITEM_SETS:'物品方案',CONFIG_SETS:'配置方案',SPECTRES:'灵体库',BEASTS:'野兽库'};
+const element=(root,tag,s)=>{const e=document.createElement(tag);e.textContent=s;root.append(e);return e};
+const screenshot=(p,root,title)=>{const a=element(root,'a',title);a.href='screens/'+encodeURIComponent(p)+'.jpg';a.target='_blank';a.rel='noopener'};
+$('version').textContent=d.version;$('verdict').textContent=d.verdict;
+$('stats').textContent=d.files+' 个源码文件 · '+d.screens.length+' 个页面及弹窗 · '+d.totals.tooltip+' 行提示 · '+(d.changes.regression||0)+' 组疑似退化 · '+(d.changes.new||0)+' 组新增';
+$('coverage').textContent=Object.entries(d.counts).map(([k,[n,f]])=>(names[k]||k)+' '+n+'（失败 '+f+'）').join(' / ')+' '+d.problems.join('，')+' '+d.errors.slice(0,10).join(' ');
+for(const [p] of d.screens)screenshot(p,$('gallery'),names[p]||p);
+const menu=(id,label,entries)=>{for(const [k,v] of [['',label],...entries])$(id).add(new Option(v,k))};
+menu('status','全部类型',Object.entries(types).map(([k,v])=>[k,v+' · '+d.issues.filter(r=>r.status===k).length]));
+menu('kind','全部采集方式',Object.entries(kinds));
+menu('scope','全部页面与模块',[...new Set(d.issues.map(r=>r.page))].sort().map(p=>[p,names[p]||p]));
+menu('change','全部变动',Object.entries(changes));
+let start=0, matches=[];
+function render(){
+ $('rows').replaceChildren();
+ $('count').textContent=matches.length+' 组 · '+(matches.length?start+1:0)+' – '+Math.min(matches.length,start+50);
+ $('prev').disabled=!start;$('next').disabled=start+50>=matches.length;
+ for(const r of matches.slice(start,start+50)){
+  const tr=element($('rows'),'tr','');
+  element(element(tr,'td',types[r.status]),'small',changes[r.change]);
+  const info=element(tr,'td',(names[r.page]||r.page)+' · '+(kinds[r.kind]||r.kind));
+  const first=r.examples[0]||r.key;
+  if(first.length>38||r.examples.length>1){
+    const more=element(info,'details','');
+    element(more,'summary',(first.length>38?first.slice(-34):first)+' · 详情');
+    for(const line of r.examples)element(more,'small',line);
+  }else element(info,'small',first);
+  if(['draw','option','hint','label','overlap','overflow','bounds'].includes(r.kind))screenshot(r.page,info,'页面截图');
+  element(tr,'td',r.source);
+  const result=element(tr,'td',r.result);
+  if(r.detail)element(result,'small',r.detail);
+  if(r.links.length)element(result,'small',r.links.join(' / '));
+  element(tr,'td',r.count);
+ }
+}
+function filter(){
+ start=0;const q=$('q').value.toLowerCase().trim();
+ matches=d.issues.filter(r=>(!$('status').value||$('status').value===r.status)&&(!$('kind').value||$('kind').value===r.kind)&&(!$('scope').value||$('scope').value===r.page)&&(!$('change').value||$('change').value===r.change)&&(!q||[r.source,r.result,r.detail,r.page,...r.examples,...r.links].join(' ').toLowerCase().includes(q)));
+ render();
+}
+$('prev').onclick=()=>{start-=50;render()};$('next').onclick=()=>{start+=50;render()};
+for(const id of ['q','status','kind','scope','change'])$(id).oninput=filter;
+$('reset').onclick=()=>{for(const id of ['q','kind','scope','change'])$(id).value='';$('status').value='english';filter()};
+$('reset').click();
+</script></html>

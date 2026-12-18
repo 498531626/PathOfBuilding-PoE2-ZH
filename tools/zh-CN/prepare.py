@@ -1,5 +1,5 @@
 """Prepare a candidate in a disposable Actions checkout only. No publication operations."""
-import json, os, re, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 from pathlib import Path
 from urllib.request import Request, urlopen
 from package import digest, HERE, SRC, package
@@ -56,6 +56,11 @@ def prepare(info,tmp,runner=run):
     zh=next(review.glob('*.zip'))
     tests=tmp/'tests'
     runner('pwsh','-NoProfile','-File',HERE/'verify.ps1','-EnglishZip',en,'-ChineseZip',zh,'-Results',tests)
+    audit=tests/'audit'
+    report=json.loads((audit/'report.json').read_text('utf8'))
+    if report['problems'] or report['changes'].get('regression'):
+        raise ValueError('Incomplete localization audit or translation regression')
+    shutil.copytree(audit,review/'audit')
     for p in ('source-index.json','gems-pending.json','pending.json'):
         (review/p).write_bytes((SRC.parent/'docs/zh-CN'/p).read_bytes())
     current=json.loads((review/'source-index.json').read_text('utf8'))
@@ -65,6 +70,8 @@ def prepare(info,tmp,runner=run):
            'SHA-256 '+digest(zh),'','|类别|原匹配数|本次匹配数|本次总数|','|---|---:|---:|---:|']
     for key,item in current['counts'].items():
         lines.append('|{}|{}|{}|{}|'.format(key,old['counts'].get(key,{}).get('matched',0),item['matched'],item['total']))
+    lines.extend(['','## 汉化验收','',report['verdict']+'。请复核构建产物中的 audit/index.html 与截图。', '',
+                  (audit/'summary.md').read_text('utf8').replace('# 汉化验收报告','')])
     (review/'review.md').write_text('\n'.join(lines)+'\n',encoding='utf8')
     (review/'changes.txt').write_text(git('diff','--stat',original)+'\n'+git('diff',original,'--','src/Localization/*.lua'),encoding='utf8')
     runner('git','add','--','tools/zh-CN/baseline.json','src/Modules/ChineseUpdate.lua','src/Localization','docs/zh-CN')

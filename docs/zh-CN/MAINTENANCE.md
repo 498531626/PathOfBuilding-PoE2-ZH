@@ -28,6 +28,10 @@ python tools/zh-CN/package.py $zip ../dist --previous ../PoB2-zh-CN-v0.26.0-zh.1
 
 仅使用 `dist` 目录的 ZIP 供试用。先完整解压至有写权限的新目录，启动根目录的 `Path of Building-PoE2.exe`。测试目录中临时追加的脚本会执行自动测试后退出。重新打包后要重新验收，编译时间及压缩元数据可能导致文件哈希不同。
 
+## 验收汉化
+
+运行验证会同时生成[可筛选的验收报告](AUDIT.md)。在结果目录打开 `audit/index.html`，先看疑似退化、界面英文和截断风险。严格模式请使用 `-StrictLocalization`。
+
 ## 核对词库
 
 ```powershell

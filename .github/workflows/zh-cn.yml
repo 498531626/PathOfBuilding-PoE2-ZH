@@ -1,6 +1,12 @@
 name: PoE2 Chinese candidate
 on:
   workflow_dispatch:
+    inputs:
+      audit_only:
+        description: '仅验收当前分支，不生成候选分支或草稿'
+        required: false
+        type: boolean
+        default: false
   schedule:
     - cron: '23 4 * * *'
 
@@ -31,12 +37,35 @@ jobs:
         shell: pwsh
         env:
           PYTHONUTF8: '1'
+          AUDIT_ONLY: ${{ inputs.audit_only }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python tools/zh-CN/test_prepare.py -v
           if ($LASTEXITCODE) { throw 'Scenario tests failed' }
-          python tools/zh-CN/prepare.py --prepare
+          python tools/zh-CN/test_audit.py -v
+          if ($LASTEXITCODE) { throw 'Localization audit tests failed' }
+          if ($env:AUDIT_ONLY -eq 'true') {
+            $baseline = Get-Content tools/zh-CN/baseline.json -Raw | ConvertFrom-Json
+            $en = Join-Path $env:RUNNER_TEMP official.zip
+            $dist = Join-Path $env:RUNNER_TEMP dist
+            $tests = Join-Path $env:RUNNER_TEMP tests
+            curl.exe -fsSL --retry 2 -o $en "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/download/$($baseline.version)/PathOfBuildingCommunity-PoE2-Portable.zip"
+            if ($LASTEXITCODE) { throw 'Official package unavailable' }
+            python tools/zh-CN/package.py $en $dist
+            if ($LASTEXITCODE) { throw 'Package failed' }
+            $zh = (Get-ChildItem "$dist/*.zip" -File).FullName
+            ./tools/zh-CN/verify.ps1 -EnglishZip $en -ChineseZip $zh -Results $tests
+            Get-Content "$tests/audit/summary.md" >> $env:GITHUB_STEP_SUMMARY
+          } else {
+            python tools/zh-CN/prepare.py --prepare
+          }
+      - if: always() && (inputs.audit_only || failure())
+        uses: actions/upload-artifact@v4
+        with:
+          name: localization-audit
+          path: ${{ runner.temp }}/tests/audit/
+          if-no-files-found: ignore
       - if: steps.check.outputs.version != ''
         uses: actions/upload-artifact@v4
         with:

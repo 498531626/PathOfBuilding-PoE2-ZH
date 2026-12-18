@@ -198,6 +198,15 @@ function launch:OnFrame()
      assert(self.zh.text("Is the enemy covered in Frost?"):find("冰霜缠身"))
      assert(self.zh.text("Enemy Skill Physical Overwhelm:"):find("物理镇压"))
      assert(self.zh.text("Acidic Concoction")=="酸性灵药")
+     assert(DrawStringWidth(14,"VAR","New/Copy Custom")<=118,"custom loadout label exceeds its button")
+     for _,line in ipairs({
+      {"^x7F7F7F   Attack Damage: ^7217% of base","攻击伤害： ^7基础值的 217%"},
+      {"^x7F7F7F   Cost Multiplier: ^7120%","消耗倍率： ^7120%"},
+      {"^x7F7F7F   Cooldown Time: ^70.50 sec (5 uses)","冷却时间： ^70.50 秒（可使用 5 次）"},
+      {"^xFFFF30Variant: Current (2 variants)","版本：当前（共 2 种）"},
+      {"Requires allocation of node: The Unseen Path","需先分配天赋：无踪之道"},
+      {"^78-17 (31.2 DPS)","8-17（每秒伤害 31.2）"},
+     }) do assert(self.zh.text(line[1]):find(line[2],1,true),self.zh.text(line[1])) end
      local id="Metadata/Monsters/LeagueAbyss/Lightless/Cocoon3Spectre"
      build:OpenSpectreLibrary("spectre")
      local source=main.popups[1].controls.source

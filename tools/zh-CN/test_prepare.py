@@ -33,21 +33,31 @@ class Scenarios(TestCase):
             def runner(*args,**kw):
                 if failure and any(failure in str(arg) for arg in args):
                     raise CalledProcessError(1,args)
+                if 'verify.ps1' in str(args):
+                    audit=tmp/'tests/audit'
+                    audit.mkdir(parents=True)
+                    state={'problems':[],'changes':{},'verdict':'review'}
+                    if failure=='lost_translation': state['changes']['regression']=1
+                    (audit/'report.json').write_text(json.dumps(state))
+                    (audit/'summary.md').write_text('QA')
             def package(source,dest): (dest/'test.zip').write_text("test")
             with patch.object(p,'BASE',tmp/'base'),patch.object(p,'SRC',src),patch.object(p,'package',package),\
                     patch.object(p,'digest',return_value='a'*64),patch.object(p,'git',return_value=''),\
                     patch.dict(os.environ,GITHUB_OUTPUT=str(output)):
                 info=p.plan(self.release,self.baseline)
                 if failure:
-                    with self.assertRaises(CalledProcessError): p.prepare(info,tmp,runner)
+                    with self.assertRaises(ValueError if failure=='lost_translation' else CalledProcessError):
+                        p.prepare(info,tmp,runner)
                     self.assertFalse(output.exists())
                 else:
                     p.prepare(info,tmp,runner)
                     self.assertIn('version=v999.1.0',output.read_text())
+                    self.assertTrue((tmp/'review/audit/report.json').exists())
 
     def test_conflict(self): self.simulate("merge")
     def test_source_unavailable(self): self.simulate("catalog.py")
     def test_regression(self): self.simulate("verify.ps1")
+    def test_translation_regression(self): self.simulate("lost_translation")
     def test_success(self): self.simulate(None)
 
 if __name__=='__main__': main()

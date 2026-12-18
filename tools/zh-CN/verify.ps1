@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory)][string]$EnglishZip,
     [Parameter(Mandatory)][string]$Results,
-    [string]$ChineseZip
+    [string]$ChineseZip,
+    [switch]$StrictLocalization
 )
 $ErrorActionPreference = 'Stop'
 $repo = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
@@ -73,3 +74,6 @@ foreach ($leg in 1,2) {
         if ((Get-FileHash "$base/en/leg$leg.$ext").Hash -ne (Get-FileHash "$base/zh/leg$leg.$ext").Hash) { throw "Cross-client mismatch $ext" }
     }
 }
+
+# Keep the functional comparison independent of the extra UI and tooltip enumeration.
+& "$PSScriptRoot/audit.ps1" -Results $base -Strict:$StrictLocalization
