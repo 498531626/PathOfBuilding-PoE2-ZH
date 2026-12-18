@@ -1,6 +1,12 @@
 # Path of Building PoE2 简体中文汉化
 
-本仓库在 `localization` 分支维护简体中文版本。当前处于开发和验证阶段，尚未发布中文正式版。下方英文项目的下载链接指向英文原版。
+**[下载简体中文 Windows 便携版](https://github.com/498531626/PathOfBuilding-PoE2-ZH/releases/latest)** · [首次使用与更新说明](docs/zh-CN/PLAYER.md)
+
+在发布页选择 `PoB2-zh-CN-*.zip`，完整解压到新文件夹，打开 **Path of Building-PoE2.exe**。双击下载的压缩包直接运行可能无法加载资源。无需登录 GitHub 或下载英文版。
+
+[首个正式版 v0.26.0-zh.1](https://github.com/498531626/PathOfBuilding-PoE2-ZH/releases/tag/v0.26.0-zh.1) 基于英文 v0.26.0，支持中英文搜索、粘贴简中装备及分享构建。仍有部分英文和待核译名。按 Ctrl+U 检查汉化正式版，选择更新前请先保存构建。下方英文项目的下载链接指向英文原版。
+
+[![简体中文版物品页](docs/zh-CN/evidence/zh-items.jpg)](docs/zh-CN/evidence/zh-items.jpg)
 
 [开发进度与换机指南](docs/zh-CN/HANDOFF.md) · [开发计划与验收标准](docs/zh-CN/PLAN.md) · [项目工作约定](AGENTS.md) · [待核对的宝石名称](docs/zh-CN/gems-pending.json)
 
