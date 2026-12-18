@@ -155,35 +155,35 @@ function ItemDBClass:DoesItemMatchFilters(item)
 		local found = false
 		local mode = self.controls.searchMode.selIndex
 		if mode == 1 or mode == 2 then
-			local err, match = PCall(string.matchOrPattern, item.name:lower(), searchStr)
+			local err, match = PCall(string.matchOrPattern, launch.zh.search(item.name), searchStr)
 			if not err and match then
 				found = true
 			end
 		end
 		if mode == 1 or mode == 3 then
 			for _, line in pairs(item.enchantModLines) do
-				local err, match = PCall(string.matchOrPattern, line.line:lower(), searchStr)
+				local err, match = PCall(string.matchOrPattern, launch.zh.search(line.line), searchStr)
 				if not err and match then
 					found = true
 					break
 				end
 			end
 			for _, line in pairs(item.runeModLines) do
-				local err, match = PCall(string.matchOrPattern, line.line:lower(), searchStr)
+				local err, match = PCall(string.matchOrPattern, launch.zh.search(line.line), searchStr)
 				if not err and match then
 					found = true
 					break
 				end
 			end
 			for _, line in pairs(item.implicitModLines) do
-				local err, match = PCall(string.matchOrPattern, line.line:lower(), searchStr)
+				local err, match = PCall(string.matchOrPattern, launch.zh.search(line.line), searchStr)
 				if not err and match then
 					found = true
 					break
 				end
 			end
 			for _, line in pairs(item.explicitModLines) do
-				local err, match = PCall(string.matchOrPattern, line.line:lower(), searchStr)
+				local err, match = PCall(string.matchOrPattern, launch.zh.search(line.line), searchStr)
 				if not err and match then
 					found = true
 					break
@@ -192,7 +192,7 @@ function ItemDBClass:DoesItemMatchFilters(item)
 			if not found then
 				searchStr = searchStr:gsub(" ","")
 				for i, mod in ipairs(item.baseModList) do
-					local err, match = PCall(string.matchOrPattern, mod.name:lower(), searchStr)
+					local err, match = PCall(string.matchOrPattern, launch.zh.search(mod.name), searchStr)
 					if not err and match then
 						found = true
 						break

@@ -10,3 +10,15 @@ Localization/OFL.txt
 Classes/GemSelectControl.lua
 Classes/PathControl.lua
 Localization/GemNames.lua
+Localization/Catalog.lua
+Localization/Interface.lua
+Modules/ChineseLocale.lua
+Modules/ChineseUpdate.lua
+Launch.lua
+Modules/ChineseItem.lua
+Classes/PassiveTreeView.lua
+Classes/NotableDBControl.lua
+Classes/ItemDBControl.lua
+Classes/Tooltip.lua
+Classes/GemTooltip.lua
+Classes/ItemsTab.lua

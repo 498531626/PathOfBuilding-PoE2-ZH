@@ -1573,7 +1573,7 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
 	end
 
 	-- Check node name
-	err, needMatches = PCall(search, node.dn:lower(), needMatches)
+	err, needMatches = PCall(search, launch.zh.search(node.dn), needMatches)
 	if err then return false end
 	if #needMatches == 0 then
 		return true
@@ -1585,7 +1585,7 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
 	else
 		for index, line in ipairs(node.sd) do
 			-- Check display text first
-			err, needMatches = PCall(search, line:lower(), needMatches)
+			err, needMatches = PCall(search, launch.zh.search(line), needMatches)
 			if err then return false end
 			if #needMatches == 0 then
 				return true
@@ -1650,9 +1650,9 @@ function PassiveTreeViewClass:AddNodeName(tooltip, node, build)
 	if node.unlockConstraint and node.unlockConstraint.ascendancy then
 		tooltip.tooltipHeader = "ORACLE_" .. tooltip.tooltipHeader
 	end
-	local nodeName = node.dn
+	local nodeName = launch.zh.pending(node.dn)
 	if main.showFlavourText then
-		nodeName = "^xF8E6CA" .. node.dn
+		nodeName = "^xF8E6CA" .. nodeName
 	end
 	tooltip.center = true
 	tooltip:AddLine(24, launch.devModeAlt and (node.iname .. " ["..node.id.."]") or nodeName, "FONTIN")

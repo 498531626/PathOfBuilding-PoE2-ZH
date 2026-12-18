@@ -2009,15 +2009,26 @@ function ItemsTabClass:CopyAnointsAndAugments(newItem, copyAugments, overwrite, 
 end
 
 -- Attempt to create a new item from the given item raw text and sets it as the new display item
+local chineseItem = LoadModule("Modules/ChineseItem")
 function ItemsTabClass:CreateDisplayItemFromRaw(itemRaw, normalise)
+	local raw, missing = chineseItem(itemRaw)
+	if not raw then
+		main:OpenMessagePopup("无法导入",missing)
+		return
+	end
+	itemRaw = raw
 	local newItem = new("Item"):Item(itemRaw)
 	if newItem.base then
 		self:CopyAnointsAndAugments(newItem, main.migrateAugments, false)
-		if normalise then
-			newItem:NormaliseQuality()
+		if normalise or missing then
+			if not missing then newItem:NormaliseQuality() end
 			newItem:BuildModList()
 		end
 		self:SetDisplayItem(newItem)
+		if missing and #missing > 0 then
+			main:OpenMessagePopup("部分词缀未计入", "^1结果可能不完整。以下词缀未计入计算：\n"..table.concat(missing,"\n"))
+		end
+		return newItem, missing
 	end
 end
 
@@ -4096,6 +4107,9 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 						formattedModLine = itemLib.formatModLine(modLine, dbMode)
 					end
 					for _ = 1, variantCount do
+						if modLine.extra and modLine.line:match("^CNZ") then
+							formattedModLine = "^1"..launch.zh.text(modLine.line).."（未计入计算，结果可能不完整）"
+						end
 						tooltip:AddLine(fontSizeBig, formattedModLine, "FONTIN SC", bg, modLine)
 					end
 

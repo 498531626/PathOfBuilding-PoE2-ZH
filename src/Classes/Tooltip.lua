@@ -180,6 +180,7 @@ function TooltipClass:AddLine(size, text, font, background, modLine)
 			else
 				self.blocks[#self.blocks].height = self.blocks[#self.blocks].height + size + 2
 			end
+			line = launch.zh.text(line)
 			if self.maxWidth then
 				for _, wrappedLine in ipairs(main:WrapString(line, size, self.maxWidth - H_PAD)) do
 					if activeColour then wrappedLine = activeColour .. wrappedLine end

@@ -11,6 +11,8 @@ local function log(txt)
  f:close()
 end
 function launch:CheckForUpdate() end
+local seen, captures, started = {}, {}, nil
+local modes={"IMPORT","NOTES","CONFIG","TREE","SKILLS","ITEMS","CALCS","PARTY","COMPARE"}
 local originalFrame=launch.OnFrame
 function launch:OnFrame()
  originalFrame(self)
@@ -18,7 +20,20 @@ function launch:OnFrame()
  local ok,msg=pcall(function()
   if self.promptMsg then error(self.promptMsg) end
   if frame==1 then log(main.mode..' '..tostring(self.devMode)..' '..self.versionNumber) end
-  if frame==3 then main:SetMode("LIST") end
+  if frame==3 then
+   main:SetMode("LIST")
+   if self.zh then
+    local old = DrawString
+    DrawString=function(x,y,align,h,font,s,...)
+     local str=self.zh.text(s)
+     if type(str)=="string" then
+      str=str:gsub("%^x%x%x%x%x%x%x",""):gsub("%^%d","")
+      if str:find("%a%a") then seen[str]=true end
+     end
+     return old(x,y,align,h,font,s,...)
+    end
+   end
+  end
   if frame==15 then
     local input=main.modes.LIST.controls.searchText
     input:SetText('火球A')
@@ -118,12 +133,96 @@ function launch:OnFrame()
      end
      log('selectable labels='..count)
      assert(count>900)
+     local u=self.zhUpdate
+     local tag="v999.1.1-zh.2"
+     local asset="PoB2-zh-CN-"..tag..".zip"
+     local release={draft=false,prerelease=false,tag_name=tag,published_at="test",assets={{name=asset,state="uploaded",
+       browser_download_url="https://github.com/"..u.repo.."/releases/download/"..tag.."/"..asset,digest="sha256:"..string.rep("3",64)}}}
+     assert(u.select(release)==tag)
+     assert(not u.newer(u.version) and not u.newer("v999.1.1") and not u.newer("v0.0.1-zh.2"))
+     release.draft=true
+     assert(not u.select(release))
+     release.draft,release.prerelease=false,true
+     assert(not u.select(release))
+     release.prerelease=false
+     release.assets[1].digest="bad"
+     assert(not u.select(release))
+     log("update source passed")
+     local convert=LoadModule("Modules/ChineseItem")
+     local helmet=[[物品类别: 头盔
+稀有度: 稀有
+刺荆 圆顶盔
+卡马萨冠冕
+--------
+能量护盾: 199 (augmented)
+--------
+需求：
+等级 75, 90 (augmented) 智慧
+--------
+物品等级: 81
+--------
+{ 前缀属性 "坚不可摧的" (等阶：1) — 能量护盾 }
+能量护盾提高 93 (92-100)%
+{ 后缀属性 "价值之" (等阶：5) }
+属性需求降低 15%
+{ 后缀属性 "闪亮之" (等阶：3) — 攻击 }
++18 (10-20) 命中值
+照亮范围提高 5%
+{ 后缀属性 "炉火之" (等阶：4) — 元素, 火焰, 抗性 }
+火焰抗性 +30 (26-30)%]]
+     local raw,unknown=convert(helmet)
+     log(raw or unknown)
+     assert(raw and #unknown==0,"helmet")
+     local flat=helmet:gsub("\n"," ")
+     assert(raw==convert(flat),"flat clipboard")
+     local item=build.itemsTab:CreateDisplayItemFromRaw(flat,true)
+     assert(item and item.baseName=="Kamasan Tiara" and item.itemLevel==81,"base")
+     log(item:BuildRaw())
+     log("ES="..tostring(item.armourData.EnergyShield).." Int="..tostring(item.requirements.intMod))
+     assert(item.armourData.EnergyShield==199 and item.requirements.intMod==90 and #item.explicitModLines==5,"stats")
+     assert(launch.zh.text(item.title)=="刺荆 圆顶盔","name")
+     local partial,skipped=convert(helmet.."\n测试未知词缀 +999%")
+     local other=new("Item"):Item(partial)
+     assert(#skipped==1 and other.explicitModLines[6].extra and other.armourData.EnergyShield==199,"partial")
+     assert(launch.zh.text(other.explicitModLines[6].line)==skipped[1],"preserve")
+     local ring=convert("稀有度: 普通 双玉戒指 -------- +15% 火焰与冰霜抗性")
+     assert(ring and ring:find("FourRing13a") and not convert("稀有度: 普通 双玉戒指"),"ambiguous")
+     assert(launch.zh.search("Two-Stone Ring"):find("双玉戒指"),"ring search")
+     assert(launch.zh.text("93% increased Energy Shield")=="能量护盾提高 93%")
+     for i,pair in ipairs({"火焰与冰霜","火焰与闪电","冰霜与闪电"}) do
+      local source=assert(convert("稀有度: 普通 双玉戒指 -------- +15% "..pair.."抗性"))
+      local result=new("Item"):Item(source)
+      assert(result.base.id:find("FourRing13"..string.char(96+i)) and #result.implicitModLines==1,"ring "..i)
+     end
+     local viewer=build.treeTab.viewer
+     for _,q in ipairs({"evasion","闪避"}) do
+      viewer.searchParams={q}
+      assert(viewer:DoesNodeMatchSearchParams(build,build.spec.nodes[13828]),"passive search "..q)
+     end
+     viewer.searchParams={}
+     local db=build.itemsTab.controls.uniqueDB
+     local found=false
+     for name,candidate in pairs(main.uniqueDB.list) do
+      if name:find("Ab Aeterno",1,true) then
+       for _,q in ipairs({"Ab Aeterno","无始之时"}) do
+        db.controls.search:SetText(q)
+        assert(db:DoesItemMatchFilters(candidate),"unique search "..q)
+       end
+       found=true
+       break
+      end
+     end
+     assert(found,"empty unique list")
+     db.controls.search:SetText("")
+     log("clipboard and searches passed")
     end
   end
   if frame==48 then
    local raw=main.modes.BUILD:SaveDB('code')
-   local skill=[[<SkillSet id="1"><Skill enabled="true" mainActiveSkill="1">
+   local skill=[[<SkillSet id="1"><Skill enabled="true" mainActiveSkill="1" includeInFullDPS="true">
     <Gem nameSpec="Fireball" gemId="Metadata/Items/Gem/SkillGemFireball" variantId="Fireball" level="5" quality="0" enabled="true" count="1"/>
+   </Skill><Skill enabled="true" mainActiveSkill="1" includeInFullDPS="false">
+    <Gem nameSpec="Skeletal Reaver" gemId="Metadata/Items/Gems/SkillGemSkeletalReaver" variantId="SkeletalReaver" level="10" quality="0" enabled="true" count="1"/>
    </Skill></SkillSet>]]
    local ring=[[<Item id="1">
 Rarity: NORMAL
@@ -131,19 +230,66 @@ Two-Stone Ring
 Base Type Id: Metadata/Items/Rings/FourRing13a
 Implicits: 1
 +15% to Fire and Cold Resistances
+</Item>
+<Item id="2">
+Rarity: RARE
+CNZE588BAE88D8620E59C86E9A1B6E79B94ZNC
+Kamasan Tiara
+Item Level: 81
+Quality: 0
+LevelReq: 75
+Implicits: 0
+93% increased Energy Shield
+15% reduced Attribute Requirements
++18 to Accuracy Rating
+5% increased Light Radius
++30% to Fire Resistance
+CNZE6B58BE8AF95ZNC
 </Item>]]
+   raw=raw:gsub('characterLevelAutoMode="true"','characterLevelAutoMode="false"'):gsub('level="1" mainSocketGroup','level="81" mainSocketGroup')
+   raw=raw:gsub('nodes="50459"','nodes="50459,13828"')
+   raw=raw:gsub('<ConfigSet id="1">','<ConfigSet id="1"><Input name="conditionEnemyIgnited" boolean="true"/>')
+   raw=raw:gsub('itemId="0" itemPbURL="" name="Helmet"','itemId="2" itemPbURL="" name="Helmet"')
    raw=raw:gsub('<SkillSet id="1"/>',skill)
    raw=raw:gsub('<ItemSet id="1"',function() return ring..'<ItemSet id="1"' end)
    raw=raw:gsub('itemId="0" itemPbURL="" name="Ring 1"','itemId="1" itemPbURL="" name="Ring 1"')
    main:SetMode("BUILD",false,"Example",raw)
   end
+  if frame>=51 and frame<=59 then
+   local b=main.modes.BUILD
+   local tab=modes[frame-50]
+   b.viewMode=tab
+   if self.zh then
+    local now=GetTime()
+    if not started then started=now end
+    if tab=="SKILLS" then
+     local ctrl=b.skillsTab.gemSlots[1].nameSpec
+     ctrl.tooltip:Clear(true)
+     ctrl:AddGemTooltip(b.skillsTab.socketGroupList[1].gemList[1],true)
+     local lines={}
+     for _,line in ipairs(ctrl.tooltip.lines) do if line.text then lines[#lines+1]=line.text end end
+     write("fireball.txt",table.concat(lines,"\n"))
+     local w,h=GetVirtualScreenSize()
+     SetDrawLayer(1500)
+     ctrl.tooltip:Draw(460,70,100,24,{x=0,y=0,width=w,height=h})
+    end
+    if now-started<1150 then frame=frame-1
+    else TakeScreenshot() started=nil log("capture "..tab) end
+   end
+  end
+  if frame==60 then main.modes.BUILD.viewMode="TREE" end
   if frame==66 or frame==85 then
    local b=main.modes.BUILD
    local xml=b:SaveDB('code')
    local out=b.calcsTab.mainOutput
    log(('Resistances %s %s %s'):format(out.FireResist,out.ColdResist,out.LightningResist))
    assert(xml:find('nameSpec="Fireball"',1,true),'missing gem')
-   assert(out.FireResist==-35 and out.ColdResist==-35 and out.LightningResist==-50,'wrong ring')
+   assert(out.FireResist==-5 and out.ColdResist==-35 and out.LightningResist==-50,'wrong ring')
+   assert(xml:find("SkeletalReaver") and xml:find("13828") and xml:find("conditionEnemyIgnited") and xml:find("CNZE6B58BE8AF95ZNC") and out.EnergyShield>=199, "lost fields")
+   local values={}
+   for k,v in pairs(out) do if type(v)=='number' then values[#values+1]=tostring(k)..'='..string.format('%.17g',v) end end
+   table.sort(values)
+   write(frame==66 and "example-values.txt" or "reloaded-values.txt",table.concat(values,"\n"))
    local code=common.base64.encode(Deflate(xml)):gsub("+","-"):gsub("/","_")
    if frame==66 then
     write('example.xml',xml)
@@ -153,6 +299,16 @@ Implicits: 1
     main:SetMode("BUILD",false,"Example",decoded)
    else
     write('reloaded.xml',xml)
+    if self.zh then
+     local f=assert(io.open("fireball.txt","rb"))
+     local tt=f:read("*a"):gsub("%^x%x%x%x%x%x%x",""):gsub("%^%d","")
+     f:close()
+     assert(tt:find("发射一个大型火球") and tt:find("发射 12 个投射物") and not tt:find("%a%a%a%a%a%a"),"fireball tooltip")
+    end
+    local leftover={}
+    for k in pairs(seen) do leftover[#leftover+1]=k end
+    table.sort(leftover)
+    write("remaining.txt",table.concat(leftover,"\n"))
     log('done')
     Exit()
    end

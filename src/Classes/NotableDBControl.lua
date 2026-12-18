@@ -117,14 +117,14 @@ function NotableDBClass:DoesNotableMatchFilters(node)
 		local found = false
 		local mode = self.controls.searchMode.selIndex
 		if mode == 1 or mode == 2 then
-			local err, match = PCall(string.matchOrPattern, node.dn:lower(), searchStr)
+			local err, match = PCall(string.matchOrPattern, launch.zh.search(node.dn), searchStr)
 			if not err and match then
 				found = true
 			end
 		end
 		if mode == 1 or mode == 3 then
 			for _, line in ipairs(node.sd) do
-				local err, match = PCall(string.matchOrPattern, line:lower(), searchStr)
+				local err, match = PCall(string.matchOrPattern, launch.zh.search(line), searchStr)
 				if not err and match then
 					found = true
 					break

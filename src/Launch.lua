@@ -39,22 +39,7 @@ function launch:OnInit()
 	self.lastUpdateCheck = GetTime()
 	self.subScripts = { }
 	self.startTime = startTime
-	local firstRunFile = io.open("first.run", "r")
-	if firstRunFile then
-		firstRunFile:close()
-		os.remove("first.run")
-		-- This is a fresh installation
-		-- Perform an immediate update to download the latest version
-		ConClear()
-		ConPrintf("Please wait while we complete installation...\n")
-		local updateMode, errMsg = LoadModule("UpdateCheck")
-		if not updateMode then
-			self.updateErrMsg = errMsg
-		elseif updateMode ~= "none" then
-			self:ApplyUpdate(updateMode)
-			return
-		end
-	end
+	self.zhUpdate = LoadModule("Modules/ChineseUpdate")
 	local xml = require("xml")
 	local localManXML = xml.LoadXMLFile("manifest.xml") or xml.LoadXMLFile("../manifest.xml")
 	if localManXML and localManXML[1].elem == "PoBVersion" then
@@ -93,7 +78,7 @@ function launch:OnInit()
 		end
 	end
 
-	if not self.devMode and not firstRunFile then
+	if not self.devMode then
 		-- Run a background update check if developer mode is off
 		self:CheckForUpdate(true)
 	end
@@ -273,6 +258,7 @@ function launch:DownloadPage(url, callback, params)
 		ConPrintf("Downloading page at: %s", url)
 		local curl = require("lcurl.safe")
 		local easy = curl.easy()
+		easy:setopt(curl.OPT_CONNECTTIMEOUT, 15)
 		if requestHeader then
 			local header = {}
 			for s in requestHeader:gmatch("[^\r\n]+") do
@@ -320,7 +306,7 @@ function launch:DownloadPage(url, callback, params)
 		ConPrintf("Download complete. Status: %s", errMsg or "OK")
 		return responseBody, errMsg, responseHeader
 	]]
-	local id = LaunchSubScript(script, "", "ConPrintf", url, params.header, params.body, self.connectionProtocol, self.proxyURL, self.noSSL or false)
+	local id = LaunchSubScript(script, "", "ConPrintf", url, params.header, params.body, self.connectionProtocol, self.proxyURL, not params.strictSSL and self.noSSL or false)
 	if id then
 		self.subScripts[id] = {
 			type = "DOWNLOAD",
@@ -331,37 +317,43 @@ function launch:DownloadPage(url, callback, params)
 	end
 end
 
-function launch:ApplyUpdate(mode)
-	if mode == "basic" then
-		-- Need to revert to the basic environment to fully apply the update
-		LoadModule("UpdateApply")("Update/opFile.txt")
-		SpawnProcess(GetRuntimePath()..'/Update', 'UpdateApply.lua Update/opFileRuntime.txt')
-		Exit()
-	elseif mode == "normal" then
-		-- Update can be applied while normal environment is running
-		LoadModule("UpdateApply")("Update/opFile.txt")
-		Restart()
-		self.doRestart = "Updating..."
-	end
+function launch:ApplyUpdate(tag)
+	if not self.zhUpdate.newer(tag) or tag ~= self.updateAvailable or not self.zhHash then return end
+	local path = GetRuntimePath().."/Update-"..self.zhUpdate.version
+	local helper = io.open(path..".exe","rb")
+	if not helper then self.updateErrMsg="找不到更新程序，请重新解压完整便携包" return end
+	helper:close()
+	local ffi = require("ffi")
+	ffi.cdef("unsigned long __stdcall GetCurrentProcessId(void);")
+	SpawnProcess(path, tag.." "..self.zhHash.." "..tonumber(ffi.C.GetCurrentProcessId()))
+	Exit()
 end
 
 function launch:CheckForUpdate(inBackground)
-	if self.updateCheckRunning then
-		return
-	end
-	self.updateCheckBackground = inBackground
-	self.updateMsg = "Initialising..."
-	self.updateProgress = "Checking..."
+	if self.updateCheckRunning or self.devMode then return end
 	self.lastUpdateCheck = GetTime()
-	local update = io.open("UpdateCheck.lua", "r")
-	local id = LaunchSubScript(update:read("*a"), "GetScriptPath,GetRuntimePath,GetWorkDir,MakeDir", "ConPrintf,UpdateProgress", self.connectionProtocol, self.proxyURL, self.noSSL or false)
-	if id then
-		self.subScripts[id] = {
-			type = "UPDATE"
-		}
-		self.updateCheckRunning = true
-	end
-	update:close()
+	self.updateCheckRunning = true
+	self.updateProgress = "正在检查…"
+	self:DownloadPage("https://api.github.com/repos/"..self.zhUpdate.repo.."/releases/latest",function(response, err)
+		self.updateCheckRunning = false
+		if err and err ~= "Response code: 404" then
+			if not inBackground then self.updateErrMsg="网络连接失败，请稍后重试" end
+			return
+		end
+		local tag,hash,notes,problem
+		if not err then
+			local release = require("dkjson").decode(response.body)
+			if not release then self.updateErrMsg="无法解析版本信息" return end
+			tag,hash,notes,problem = self.zhUpdate.select(release)
+		end
+		if problem then self.updateErrMsg=problem return end
+		if tag then
+			if self.updateAvailable ~= tag then self.main.updateAvailableShown = false end
+			self.updateAvailable,self.zhHash,self.zhNotes = tag,hash,notes
+		elseif not inBackground then
+			self.updateAvailable="none"
+		end
+	end,{strictSSL=true})
 end
 
 function launch:ShowPrompt(r, g, b, str, func)

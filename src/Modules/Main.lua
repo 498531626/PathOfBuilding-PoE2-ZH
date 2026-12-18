@@ -14,6 +14,7 @@ local m_sin = math.sin
 local m_cos = math.cos
 local m_pi = math.pi
 
+launch.zh = LoadModule("Modules/ChineseLocale")
 LoadModule("Modules/ChineseText")
 LoadModule("GameVersions")
 LoadModule("Modules/Common")
@@ -225,7 +226,7 @@ function main:Init()
 	self.controls.about = new("ButtonControl"):ButtonControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 72, 0, 68, 20 }, "关于", function()
 		self:OpenAboutPopup()
 	end)
-	self.controls.applyUpdate = new("ButtonControl"):ButtonControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, -24, 140, 20 }, "^x50E050Update Ready", function()
+	self.controls.applyUpdate = new("ButtonControl"):ButtonControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, -24, 140, 20 }, "^x50E050发现新版", function()
 		self:OpenUpdatePopup()
 	end)
 	self.controls.applyUpdate.shown = function()
@@ -249,7 +250,7 @@ function main:Init()
 	end
 	self.controls.versionLabel = new("LabelControl"):LabelControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 148, -2, 0, 16 }, "")
 	self.controls.versionLabel.label = function()
-		return "^8版本 "..launch.versionNumber..(launch.versionBranch == "dev" and " (Dev)" or launch.versionBranch == "beta" and " (Beta)" or "")
+		return "^8版本 "..launch.zhUpdate.version..(launch.versionBranch == "dev" and " (Dev)" or launch.versionBranch == "beta" and " (Beta)" or "")
 	end
 	self.controls.devMode = new("LabelControl"):LabelControl({ "BOTTOMLEFT", self.anchorMain, "BOTTOMLEFT" }, { 0, -26, 0, 20 }, colorCodes.NEGATIVE .. "Dev Mode")
 	self.controls.devMode.shown = function()
@@ -406,15 +407,15 @@ function main:OnFrame()
 	self:CallMode("OnFrame", self.inputEvents, self.viewPort)
 
 	if launch.updateErrMsg then
-		t_insert(self.toastMessages, string.format("Update check failed!\n%s", launch.updateErrMsg))
+		t_insert(self.toastMessages, string.format("检查更新失败\n%s", launch.updateErrMsg))
 		launch.updateErrMsg = nil
 	end
 	if launch.updateAvailable then
 		if launch.updateAvailable == "none" then
-			t_insert(self.toastMessages, "No update available\nYou are running the latest version.")
+			t_insert(self.toastMessages, "未发现更新的汉化正式版")
 			launch.updateAvailable = nil
 		elseif not self.updateAvailableShown then
-			t_insert(self.toastMessages, "Update Available\nAn update has been downloaded and is ready\nto be applied.")
+			t_insert(self.toastMessages, "发现汉化新版 "..launch.updateAvailable.."\n点击左下角查看更新内容")
 			self.updateAvailableShown = true
 		end
 	end
@@ -1358,36 +1359,23 @@ function main:SetManifestBranch(branchName)
 end
 
 function main:OpenUpdatePopup()
-	local changeList = { }
-	local changelogName = launch.devMode and "../changelog.txt" or "changelog.txt"
-	local changelogFile = io.open(changelogName, "r")
-	if changelogFile then
-		changelogFile:close()
-		for line in io.lines(changelogName) do
-			local ver, date = line:match("^VERSION%[(.+)%]%[(.+)%]$")
-			if ver then
-				if ver == launch.versionNumber then
-					break
-				end
-				if #changeList > 0 then
-					t_insert(changeList, { height = 12 })
-				end
-				t_insert(changeList, { height = 20, "^7Version "..ver.." ("..date..")" })
-			else
-				t_insert(changeList, { height = 14, "^7"..line })
-			end
+	local changeList = {{height=24, "当前版本 "..launch.zhUpdate.version.."    新版本 "..launch.updateAvailable},
+		{height=22,"确认后关闭程序，下载并校验便携包。安装完成后自动重启。"}}
+	for line in launch.zhNotes:gmatch("[^\r\n]+") do
+		for _,part in ipairs(self:WrapString(line,16,740)) do
+			t_insert(changeList,{height=18,part})
 		end
 	end
 	local controls = { }
 	controls.changeLog = new("TextListControl"):TextListControl(nil, { 0, 20, 780, 542 }, nil, changeList)
-	controls.update = new("ButtonControl"):ButtonControl(nil, { -45, 570, 80, 20 }, "Update", function()
+	controls.update = new("ButtonControl"):ButtonControl(nil, { -45, 570, 80, 20 }, "立即更新", function()
 		self:ClosePopup()
 		local ret = self:CallMode("CanExit", "UPDATE")
 		if ret == nil or ret == true then
 			launch:ApplyUpdate(launch.updateAvailable)
 		end
 	end)
-	controls.cancel = new("ButtonControl"):ButtonControl(nil, { 45, 570, 80, 20 }, "Cancel", function()
+	controls.cancel = new("ButtonControl"):ButtonControl(nil, { 45, 570, 80, 20 }, "稍后", function()
 		self:ClosePopup()
 	end)
 	self:OpenPopup(800, 600, "Update Available", controls)
@@ -1909,6 +1897,8 @@ end
 do
 	local wrapTable = { }
 	function main:WrapString(str, height, width)
+		str = launch.zh.text(str)
+		if str:find("[\228-\233]") then return launch.zh.wrap(str, height, width) end
 		wipeTable(wrapTable)
 		local lineStart = 1
 		local lastSpace, lastBreak

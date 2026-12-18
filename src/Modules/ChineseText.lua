@@ -104,6 +104,14 @@ function DrawString(left, top, align, h, font, text)
 	if r then SetDrawColor(r, g, b, a) end
 end
 
+launch.zh.draw, launch.zh.width = DrawString, DrawStringWidth
+function DrawString(left, top, align, h, font, text)
+	return launch.zh.draw(left, top, align, h, font, launch.zh.text(text))
+end
+function DrawStringWidth(h, font, text)
+	return launch.zh.width(h, font, launch.zh.text(text))
+end
+
 -- The native key-name handler drops non-ASCII text. Keep it for ASCII shortcuts.
 local function installInput()
 	local ok, ffi = pcall(require, "ffi")
