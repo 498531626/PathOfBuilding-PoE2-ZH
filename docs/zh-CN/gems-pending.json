@@ -1,42 +1,7 @@
 {
   "total": 1247,
-  "matched": 1156,
+  "matched": 1212,
   "pending": [
-    {
-      "id": "Metadata/Items/Gems/SkillGemArohonguiBloodMoon",
-      "name": "Arohongui's Bloodmoon",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemAscendancyCovenantOfBeidat",
-      "name": "Covenant of Beidat",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemAscendancyCovenantOfGhorr",
-      "name": "Covenant of Ghorr",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemAscendancyCovenantOfKtash",
-      "name": "Covenant of K'Tash",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemAscendancyPoisonousConcoction",
-      "name": "Acidic Concoction",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemBlueflameBracersChargedflame",
-      "name": "Chargedflame",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemBrinerotConduit",
-      "name": "Conduit of the Stormy Seas",
-      "reason": "简中索引无唯一匹配"
-    },
     {
       "id": "Metadata/Items/Gems/SkillGemByrnabasTornadoCold",
       "name": "Storm Caster",
@@ -48,41 +13,6 @@
       "reason": "同名条目，需按标识核对"
     },
     {
-      "id": "Metadata/Items/Gems/SkillGemCadigansMasterwork",
-      "name": "Cadigan's Masterwork",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemCastCurseOnBlock",
-      "name": "Curse on Block",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemCastOnMeleeKill",
-      "name": "Cast on Melee Kill",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemCastOnMeleeStun",
-      "name": "Cast on Melee Stun",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemCommandSquireLeapSlam",
-      "name": "Rapid Reposition",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemCommandSquireShieldWall",
-      "name": "Bolstered Bulwark",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemCommandSquireWarcry",
-      "name": "Fervent Cry",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
       "id": "Metadata/Items/Gems/SkillGemCorpseCloud",
       "name": "Decompose",
       "reason": "同名条目，需按标识核对"
@@ -91,41 +21,6 @@
       "id": "Metadata/Items/Gems/SkillGemCorpsewadeCorpseCloud",
       "name": "Decompose",
       "reason": "同名条目，需按标识核对"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemCulturalBannerEzomyte",
-      "name": "Ezomyte Standard",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemCulturalBannerKalguur",
-      "name": "Kalguuran Standard",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemCulturalBannerKarui",
-      "name": "Karui Standard",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemCulturalBannerMaraketh",
-      "name": "Maraketh Standard",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemCulturalBannerVaal",
-      "name": "Vaal Standard",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemDeadRinger",
-      "name": "Dead Ringer",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemDetonateMinion",
-      "name": "Detonate Minion",
-      "reason": "简中索引无唯一匹配"
     },
     {
       "id": "Metadata/Items/Gems/SkillGemElementalPenetrationSupport",
@@ -153,51 +48,6 @@
       "reason": "同名条目，需按标识核对"
     },
     {
-      "id": "Metadata/Items/Gems/SkillGemEngulfInDarknessFromHitWithChaosSkillsPlayer",
-      "name": "Engulf in Darkness",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemEternalManaTempest",
-      "name": "Mana Battery",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemGelidPalm",
-      "name": "Gelid Palm",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemGravenStakes",
-      "name": "Graven Stakes",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemHisFoulEmergence",
-      "name": "His Foul Emergence",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemHisWinnowingFlame",
-      "name": "His Winnowing Flame",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemIceFragments",
-      "name": "Ice Fragments",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemIzarosPrototype",
-      "name": "Izaro's Prototype",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemKineticOverload",
-      "name": "Kinetic Overload",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
       "id": "Metadata/Items/Gems/SkillGemLightningBolt",
       "name": "Lightning Bolt",
       "reason": "同名条目，需按标识核对"
@@ -205,11 +55,6 @@
     {
       "id": "Metadata/Items/Gems/SkillGemMorrigansInsightSupport",
       "name": "Morrigan's Insight",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemMutewindTempest",
-      "name": "Tempest of the Snowy Peaks",
       "reason": "简中索引无唯一匹配"
     },
     {
@@ -268,11 +113,6 @@
       "reason": "同名条目，需按标识核对"
     },
     {
-      "id": "Metadata/Items/Gems/SkillGemPlayerDefaultGrenadeLauncher",
-      "name": "Grenade",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
       "id": "Metadata/Items/Gems/SkillGemPlayerDefaultMaceMace",
       "name": "Mace Strike",
       "reason": "同名条目，需按标识核对"
@@ -298,31 +138,6 @@
       "reason": "同名条目，需按标识核对"
     },
     {
-      "id": "Metadata/Items/Gems/SkillGemRedbladeForge",
-      "name": "Forge of the Molten One",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemRedirection",
-      "name": "Redirection",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemScatteringCalamity",
-      "name": "His Scattering Calamity",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemShieldThrowParryDash",
-      "name": "Shield Throw",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemSiegeOfTime",
-      "name": "Siege of Time",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
       "id": "Metadata/Items/Gems/SkillGemSkeletalSniper",
       "name": "Skeletal Sniper",
       "reason": "同名条目，需按标识核对"
@@ -331,86 +146,11 @@
       "id": "Metadata/Items/Gems/SkillGemSkeletalSniper",
       "name": "Skeletal Sniper",
       "reason": "同名条目，需按标识核对"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemSmashToSmithereens",
-      "name": "Smash to Smithereens",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemSoulCrystal",
-      "name": "Soul Crystal: {0}",
-      "reason": "简中索引无唯一匹配"
     },
     {
       "id": "Metadata/Items/Gems/SkillGemSpark",
       "name": "Spark",
       "reason": "同名条目，需按标识核对"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemStormhunt",
-      "name": "Stormhunt",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemSulphiteGrenade",
-      "name": "Sulphite Grenade",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemSummonBeast",
-      "name": "Companion: {0}",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemSummonSpectre",
-      "name": "Spectre: {0}",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemTriggeredAbyssalApparition",
-      "name": "Abyssal Apparition",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemTriggeredBloodNovaFromLifeFlask",
-      "name": "Blood Nova",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemTriggeredBuriedBladeFromFrenzyCharge",
-      "name": "Buried Blade",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemTriggeredFleshChunksOnKill",
-      "name": "Flesh Chunks",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemTriggeredImpalingBladeOnStun",
-      "name": "Impaling Blade",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemTriggeredMoonbeamFromPowerCharge",
-      "name": "Moonbeams",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemTriggeredSandDiskBloodGround",
-      "name": "Blood Pool",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemTriggeredSkitteringStoneOnSlam",
-      "name": "Skittering Stone",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemTriggeredToxicPustuleOnPoison",
-      "name": "Toxic Pustules",
-      "reason": "简中索引无唯一匹配"
     },
     {
       "id": "Metadata/Items/Gems/SkillGemUniqueBreachLightningBolt",
@@ -436,26 +176,6 @@
       "id": "Metadata/Items/Gems/SkillGemUnleashSupport",
       "name": "Unleash",
       "reason": "同名条目，需按标识核对"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemVileDisruption",
-      "name": "His Vile Intrusion",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemWeaponmasterBloodLossReservation",
-      "name": "Blood of the Arena",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemWeaponmasterEncrust",
-      "name": "Sand of the Dunes",
-      "reason": "简中索引无唯一匹配"
-    },
-    {
-      "id": "Metadata/Items/Gems/SkillGemWeaponmasterTriggeredBladePillar",
-      "name": "Blades of the Blackguard",
-      "reason": "简中索引无唯一匹配"
     }
   ]
 }

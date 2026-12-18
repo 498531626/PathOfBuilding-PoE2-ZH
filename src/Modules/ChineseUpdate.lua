@@ -1,4 +1,4 @@
-local U = { version = "v0.26.0-zh.1", repo = "498531626/PathOfBuilding-PoE2-ZH" }
+local U = { version = "v0.26.0-zh.2", repo = "498531626/PathOfBuilding-PoE2-ZH" }
 local function parts(tag)
 	if type(tag) ~= "string" or #tag > 48 then return end
 	local a,b,c,d=tag:match("^v(%d+)%.(%d+)%.(%d+)%-zh%.(%d+)$")

@@ -1789,7 +1789,7 @@ function buildMode:OpenSpectreLibrary(library)
 		local coldResist = library == "beast" and minion.companionColdResist or minion.coldResist
 		local lightningResist = library == "beast" and minion.companionLightningResist or minion.lightningResist
 		local chaosResist = library == "beast" and minion.companionChaosResist or minion.chaosResist
-		controls.minionNameLabel.labelText = "^7" .. minion.name
+		controls.minionNameLabel.labelText = "^7" .. launch.zh.monster(minion.name)
 		controls.lifeLabel.lifeValue = round(totalLife)
 		controls.energyshieldLabel.energyShieldValue = round(totalES)
 		controls.armourLabel.armourValue = round(totalArmour)
@@ -2168,7 +2168,7 @@ function buildMode:RefreshSkillSelectControls(controls, mainGroup, suffix)
 							local minion = self.data.minions[minionId]
 							if minion then
 								t_insert(controls.mainSkillMinion.list, {
-									label = minion.name,
+									label = launch.zh.db.monsters[minion.name] or launch.zh.pending(minion.name),
 									minionId = minionId,
 								})
 							end

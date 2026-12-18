@@ -19,6 +19,8 @@ Modules/ChineseItem.lua
 Classes/PassiveTreeView.lua
 Classes/NotableDBControl.lua
 Classes/ItemDBControl.lua
+Classes/MinionListControl.lua
+Classes/MinionSearchListControl.lua
 Classes/Tooltip.lua
 Classes/GemTooltip.lua
 Classes/SkillsTab.lua

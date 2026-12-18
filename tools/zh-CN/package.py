@@ -22,7 +22,7 @@ def compile_updater(folder,tag):
     subprocess.run(args+['/target:winexe','/out:'+str(updater),HERE/'Updater.cs'],check=True)
     return updater
 
-def package(source,output):
+def package(source,output,previous=None):
     baseline=json.loads((HERE/'baseline.json').read_text())
     if digest(source)!=baseline['digest']: raise ValueError('Official ZIP mismatch')
     tag=re.search(r'version = "(v[\d.]+-zh\.\d+)"',(SRC/'Modules/ChineseUpdate.lua').read_text('utf8'))[1]
@@ -47,7 +47,10 @@ def package(source,output):
             if z.testzip() or b'probe.log' in z.read('Launch.lua'): raise ValueError('Invalid portable ZIP')
             for name in overlay:
                 if z.read(name)!=(SRC/name).read_bytes(): raise ValueError(name)
-        subprocess.run([Path(temp)/"upgrade-tests.exe",staged],check=True)
+        command=[Path(temp)/"upgrade-tests.exe",staged]
+        if previous:
+            command.append(previous)
+        subprocess.run(command,check=True)
         staged.replace(target)
     checksum=digest(target)
     target.with_suffix('.zip.sha256').write_text(f'{checksum}  {target.name}\n',encoding='ascii')
@@ -57,5 +60,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('source',type=Path)
     parser.add_argument('output',type=Path)
+    parser.add_argument('--previous',type=Path,help='Verified previous portable ZIP for the isolated upgrade test')
     args=parser.parse_args()
-    package(args.source,args.output)
+    package(args.source,args.output,args.previous)

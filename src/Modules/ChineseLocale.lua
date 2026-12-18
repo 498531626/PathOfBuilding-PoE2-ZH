@@ -3,6 +3,18 @@ local db = LoadModule("Localization/Catalog")
 local ui = LoadModule("Localization/Interface")
 local gems = LoadModule("Localization/GemNames")
 local L = { db = db, gems = gems }
+ui["Do you have Adrenaline?"] = "你有"..db.buffs.Adrenaline.."吗？"
+ui["This will enable the Adrenaline buff, which grants:"] = "启用"..db.buffs.Adrenaline.."后获得以下效果："
+ui["Is the enemy Unnerved?"] = "敌人是否处于"..db.buffs.Unnerve.."状态？"
+ui["Unnerved enemies take 10% increased Spell Damage."] = "处于"..db.buffs.Unnerve.."状态的敌人受到的法术伤害提高 10%。"
+ui["Is the enemy covered in Frost?"] = "敌人是否处于"..db.buffs["Covered in Frost"].."状态？"
+ui["Covered in Frost applies the following to the enemy:"] = db.buffs["Covered in Frost"].."对敌人造成以下影响："
+ui["Physical Overwhelm"] = "物理"..db.keywords.Overwhelm
+
+-- Monster names can overlap other game terms. Resolve them only in minion controls.
+function L.monster(name)
+	return db.monsters[name] or (name.."（译名待核）")
+end
 local function lookup(s)
 	if s:match("^%u%u+$") and #s>3 then s=s:sub(1,1)..s:sub(2):lower() end
 	return gems[s] or ui[s] or db.areas[s] or db.bases[s] or db.unique[s] or db.classes[s] or db.passives[s]
@@ -54,6 +66,8 @@ local function phrase(s)
 		v = substitute(s, db.stats)
 		if v then return v end
 	end
+	local shield = s:match("^Energy Shield: (%d+%%) of base Life$")
+	if shield then return "能量护盾：基础生命的 "..shield end
 	local source = s:match("^from (.+)$")
 	if source and lookup(source) then return "来自"..lookup(source) end
 	local points = s:match("^(%d+) points to node$")
@@ -132,6 +146,7 @@ function L.text(text)
 		local id=statuses[status]
 		if id then return "敌人是否处于"..color..db.keywords[id].."^7状态？" end
 	end):gsub("Enemy (%^x%x%x%x%x%x%x)","敌人%1")
+	text = text:gsub("20%% increased %^x3F6DB3Cold %^7Damage taken","受到的^x3F6DB3冰霜^7伤害提高 20%%")
 	local translated = phrase(text)
 	if not translated then
 		-- Keep escape sequences in their original order.
@@ -145,8 +160,8 @@ function L.text(text)
 	cache[original], size = translated, size + 1
 	return translated
 end
-function L.search(s)
-	local translated = L.text(s)
+function L.search(s, translated)
+	translated = translated or L.text(s)
 	if s == translated then return s:lower() end
 	return s:lower().."\n"..translated:lower()
 end

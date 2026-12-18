@@ -20,6 +20,12 @@ $results = "../qa-$(Get-Date -Format yyyyMMdd-HHmmss)"
 ./tools/zh-CN/verify.ps1 -EnglishZip $zip -ChineseZip "../dist/PoB2-zh-CN-$tag.zip" -Results $results
 ```
 
+如果已有上一版正式包，先按发布记录核对它的 SHA-256。把上面的打包命令换成下列命令即可验证真实旧文件的本地升级。测试在临时目录中解压旧包、写入样例构建和设置、安装候选包，然后逐文件比对。未指定旧包时测试使用模拟旧版本。
+
+```powershell
+python tools/zh-CN/package.py $zip ../dist --previous ../PoB2-zh-CN-v0.26.0-zh.1.zip
+```
+
 仅使用 `dist` 目录的 ZIP 供试用。先完整解压至有写权限的新目录，启动根目录的 `Path of Building-PoE2.exe`。测试目录中临时追加的脚本会执行自动测试后退出。重新打包后要重新验收，编译时间及压缩元数据可能导致文件哈希不同。
 
 ## 核对词库

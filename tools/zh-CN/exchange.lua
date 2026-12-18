@@ -14,6 +14,7 @@ function launch:CheckForUpdate() end
 local originalFrame=launch.OnFrame
 local frame=0
 function launch:OnFrame()
+ if frame==0 then hideTestWindow() end
  originalFrame(self)
  frame=frame+1
  local ok,err=pcall(function()

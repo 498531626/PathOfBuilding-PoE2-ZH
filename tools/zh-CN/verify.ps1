@@ -11,7 +11,8 @@ $expected = (Get-Content "$PSScriptRoot/baseline.json" -Raw | ConvertFrom-Json).
 if ((Get-FileHash -LiteralPath $zip).Hash -ne $expected) { throw 'Expected official baseline portable ZIP' }
 if (Test-Path -LiteralPath $Results) { throw 'Choose a new directory for this run' }
 $base = (New-Item -ItemType Directory -Path $Results).FullName
-$probe = Get-Content -LiteralPath "$PSScriptRoot/probe.lua" -Raw -Encoding utf8
+$hideWindow = Get-Content -LiteralPath "$PSScriptRoot/hidden.lua" -Raw -Encoding utf8
+$probe = $hideWindow + [Environment]::NewLine + (Get-Content -LiteralPath "$PSScriptRoot/probe.lua" -Raw -Encoding utf8)
 foreach ($lang in 'en','zh') {
     $dir = (New-Item -ItemType Directory -Path "$base/$lang").FullName
     $package = if ($lang -eq 'zh' -and $ChineseZip) { (Resolve-Path -LiteralPath $ChineseZip).Path } else { $zip }
@@ -42,7 +43,7 @@ foreach ($file in 'baseline-values.txt','baseline.xml','baseline.txt','example.x
     if ((Get-FileHash "$base/en/$file").Hash -ne (Get-FileHash "$base/zh/$file").Hash) { throw "Mismatch in $file" }
     Write-Output "Identical $file"
 }
-$exchange = Get-Content -LiteralPath "$PSScriptRoot/exchange.lua" -Raw -Encoding utf8
+$exchange = $hideWindow + [Environment]::NewLine + (Get-Content -LiteralPath "$PSScriptRoot/exchange.lua" -Raw -Encoding utf8)
 foreach ($leg in 1,2) {
     foreach ($lang in 'en','zh') {
         $dir = "$base/$lang"

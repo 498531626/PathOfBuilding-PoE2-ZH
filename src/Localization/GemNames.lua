@@ -3,7 +3,9 @@ return {
 	["Abiding Hex"] = "恒远魔蛊", -- https://poe2db.tw/cn/Abiding_Hex
 	["Abundant Remnants I"] = "丰裕残片 I", -- https://poe2db.tw/cn/Abundant_Remnants_I
 	["Abundant Remnants II"] = "丰裕残片 II", -- https://poe2db.tw/cn/Abundant_Remnants_II
+	["Abyssal Apparition"] = "深渊幻象", -- https://poe2db.tw/cn/Abyssal_Apparition
 	["Accelerated Growth"] = "迅猛绽放", -- https://poe2db.tw/cn/Accelerated_Growth
+	["Acidic Concoction"] = "酸性灵药", -- https://poe2db.tw/cn/Acidic_Concoction
 	["Acrimony"] = "尖刻", -- https://poe2db.tw/cn/Acrimony
 	["Acute Affliction"] = "剧烈腐化", -- https://poe2db.tw/cn/Acute_Affliction
 	["Adhesive Grenades I"] = "胶粘榴弹 I", -- https://poe2db.tw/cn/Adhesive_Grenades_I
@@ -62,6 +64,7 @@ return {
 	["Armour Implosion"] = "护甲内爆", -- https://poe2db.tw/cn/Armour_Implosion
 	["Armour Piercing Rounds"] = "贯甲弹药", -- https://poe2db.tw/cn/Armour_Piercing_Rounds
 	["Arms Length"] = "一臂之隔", -- https://poe2db.tw/cn/Arms_Length
+	["Arohongui's Bloodmoon"] = "亚欧红古的血月", -- https://poe2db.tw/cn/Arohonguis_Bloodmoon
 	["Artillery Ballista"] = "火力弩炮", -- https://poe2db.tw/cn/Artillery_Ballista
 	["Assassin's Mark"] = "暗影印记", -- https://poe2db.tw/cn/Assassins_Mark
 	["Astral Projection"] = "星界投射", -- https://poe2db.tw/cn/Astral_Projection
@@ -103,6 +106,7 @@ return {
 	["Blade Plunge"] = "刃爆", -- https://poe2db.tw/cn/Blade_Plunge
 	["Blade Vortex"] = "飞刃风暴", -- https://poe2db.tw/cn/Blade_Vortex
 	["Blade of Night"] = "暗夜之刃", -- https://poe2db.tw/cn/Blade_of_Night
+	["Blades of the Blackguard"] = "乌旗守卫之刃", -- https://poe2db.tw/cn/Blades_of_the_Blackguard
 	["Blasphemy"] = "诅咒光环", -- https://poe2db.tw/cn/Blasphemy
 	["Blazing Critical"] = "炽烈绝杀", -- https://poe2db.tw/cn/Blazing_Critical
 	["Blazing Glare"] = "炽燃怒视", -- https://poe2db.tw/cn/Blazing_Glare
@@ -118,16 +122,20 @@ return {
 	["Blink"] = "闪现", -- https://poe2db.tw/cn/Blink
 	["Blood Boil"] = "血沸", -- https://poe2db.tw/cn/Blood_Boil
 	["Blood Hunt"] = "猎血寻腥", -- https://poe2db.tw/cn/Blood_Hunt
+	["Blood Nova"] = "鲜血新星", -- https://poe2db.tw/cn/Blood_Nova
+	["Blood Pool"] = "鲜血地面", -- https://poe2db.tw/cn/Blood_Pool
 	["Blood Rage"] = "狂野怒火", -- https://poe2db.tw/cn/Blood_Rage
 	["Blood Reave"] = "鲜血收割", -- https://poe2db.tw/cn/Blood_Reave
 	["Blood Reservoir"] = "鲜血容器", -- https://poe2db.tw/cn/Blood_Reservoir
 	["Blood Sacrifice"] = "鲜血献祭", -- https://poe2db.tw/cn/Blood_Sacrifice
+	["Blood of the Arena"] = "斗场之血", -- https://poe2db.tw/cn/Blood_of_the_Arena
 	["Bloodhound's Mark"] = "血犬印记", -- https://poe2db.tw/cn/Bloodhounds_Mark
 	["Bloodied Blade"] = "浸血之刃", -- https://poe2db.tw/cn/Bloodied_Blade
 	["Bloodlust"] = "血怒", -- https://poe2db.tw/cn/Bloodlust
 	["Bloodmoon Crystals"] = "血月晶体", -- https://poe2db.tw/cn/Bloodmoon_Crystals
 	["Bloodstalker"] = "猎血潜行", -- https://poe2db.tw/cn/Bloodstalker
 	["Bloodthirst"] = "血气", -- https://poe2db.tw/cn/Bloodthirst
+	["Bolstered Bulwark"] = "强化壁垒", -- https://poe2db.tw/cn/Bolstered_Bulwark
 	["Bone Blast"] = "针刺爆发", -- https://poe2db.tw/cn/Bone_Blast
 	["Bone Cage"] = "画地为牢", -- https://poe2db.tw/cn/Bone_Cage
 	["Bone Offering"] = "装甲奉献", -- https://poe2db.tw/cn/Bone_Offering
@@ -156,6 +164,7 @@ return {
 	["Bunkerbuster"] = "地堡克星", -- https://poe2db.tw/cn/Bunkerbuster
 	["Burgeon I"] = "迅猛增幅 I", -- https://poe2db.tw/cn/Burgeon_I
 	["Burgeon II"] = "迅猛增幅 II", -- https://poe2db.tw/cn/Burgeon_II
+	["Buried Blade"] = "埋藏之刃", -- https://poe2db.tw/cn/Buried_Blade
 	["Burning Effigy"] = "燃烧雕塑", -- https://poe2db.tw/cn/Burning_Effigy
 	["Burning Inscription"] = "燃烧铭文", -- https://poe2db.tw/cn/Burning_Inscription
 	["Burst Nova"] = "爆裂新星", -- https://poe2db.tw/cn/Burst_Nova
@@ -163,6 +172,7 @@ return {
 	["Bursting Plague"] = "迸发之疫", -- https://poe2db.tw/cn/Bursting_Plague
 	["Cackling Companions"] = "鬣狗同伴", -- https://poe2db.tw/cn/Cackling_Companions
 	["Cadence"] = "节律", -- https://poe2db.tw/cn/Cadence
+	["Cadigan's Masterwork"] = "卡迪甘的杰作", -- https://poe2db.tw/cn/Cadigans_Masterwork
 	["Calculated Traps"] = "谋定陷阱", -- https://poe2db.tw/cn/Calculated_Traps
 	["Called Shots"] = "言出箭随", -- https://poe2db.tw/cn/Called_Shots
 	["Caltrops"] = "铁蒺藜", -- https://poe2db.tw/cn/Caltrops
@@ -174,6 +184,8 @@ return {
 	["Cast on Critical"] = "暴击时施放", -- https://poe2db.tw/cn/Cast_on_Critical
 	["Cast on Dodge"] = "翻滚时施放", -- https://poe2db.tw/cn/Cast_on_Dodge
 	["Cast on Elemental Ailment"] = "元素异常状态时施放", -- https://poe2db.tw/cn/Cast_on_Elemental_Ailment
+	["Cast on Melee Kill"] = "近战击败时施放", -- https://poe2db.tw/cn/Cast_on_Melee_Kill
+	["Cast on Melee Stun"] = "近战击晕时施放", -- https://poe2db.tw/cn/Cast_on_Melee_Stun
 	["Cast on Minion Death"] = "召唤生物死亡时施放", -- https://poe2db.tw/cn/Cast_on_Minion_Death
 	["Catalysing Elements"] = "元素催化", -- https://poe2db.tw/cn/Catalysing_Elements
 	["Catha's Brilliance"] = "卡莎的光辉", -- https://poe2db.tw/cn/Cathas_Brilliance
@@ -196,6 +208,7 @@ return {
 	["Charged Slash"] = "充能挥砍", -- https://poe2db.tw/cn/Charged_Slash
 	["Charged Sparks"] = "充能电球", -- https://poe2db.tw/cn/Charged_Sparks
 	["Charged Staff"] = "充能杖", -- https://poe2db.tw/cn/Charged_Staff
+	["Chargedflame"] = "充能烈焰", -- https://poe2db.tw/cn/Chargedflame
 	["Charm Bounty"] = "咒符恩典", -- https://poe2db.tw/cn/Charm_Bounty
 	["Chayula's Grasp"] = "夏乌拉之握", -- https://poe2db.tw/cn/Chayulas_Grasp
 	["Cirel's Cultivation"] = "西雷尔的教化", -- https://poe2db.tw/cn/Cirels_Cultivation
@@ -222,6 +235,7 @@ return {
 	["Comet"] = "彗星落", -- https://poe2db.tw/cn/Comet
 	["Commandment"] = "调遣", -- https://poe2db.tw/cn/Commandment
 	["Commiserate"] = "以己度人", -- https://poe2db.tw/cn/Commiserate
+	["Companion: {0}"] = "伙伴：{0}", -- https://poe2db.tw/cn/Companion%3A_%7B0%7D
 	["Compound Fracture"] = "破裂之境", -- https://poe2db.tw/cn/Compound_Fracture
 	["Compressed Duration I"] = "持续时间压缩 I", -- https://poe2db.tw/cn/Compressed_Duration_I
 	["Compressed Duration II"] = "持续时间压缩 II", -- https://poe2db.tw/cn/Compressed_Duration_II
@@ -234,6 +248,7 @@ return {
 	["Concussive Trap"] = "震荡陷阱", -- https://poe2db.tw/cn/Concussive_Trap
 	["Conductive Runes"] = "导电符文", -- https://poe2db.tw/cn/Conductive_Runes
 	["Conduit"] = "能量连接", -- https://poe2db.tw/cn/Conduit
+	["Conduit of the Stormy Seas"] = "怒海导体", -- https://poe2db.tw/cn/Conduit_of_the_Stormy_Seas
 	["Consecrate"] = "奉献", -- https://poe2db.tw/cn/Consecrate
 	["Considered Casting"] = "审慎施法", -- https://poe2db.tw/cn/Considered_Casting
 	["Contagion"] = "瘟疫", -- https://poe2db.tw/cn/Contagion
@@ -249,6 +264,9 @@ return {
 	["Corrupting Cry I"] = "腐化战吼 I", -- https://poe2db.tw/cn/Corrupting_Cry_I
 	["Corrupting Cry II"] = "腐化战吼 II", -- https://poe2db.tw/cn/Corrupting_Cry_II
 	["Coursing Current"] = "奔雷疾走", -- https://poe2db.tw/cn/Coursing_Current
+	["Covenant of Beidat"] = "贝达特契约", -- https://poe2db.tw/cn/Covenant_of_Beidat
+	["Covenant of Ghorr"] = "咕尔契约", -- https://poe2db.tw/cn/Covenant_of_Ghorr
+	["Covenant of K'Tash"] = "科塔席契约", -- https://poe2db.tw/cn/Covenant_of_KTash
 	["Crackling Barrier"] = "霹雳屏障", -- https://poe2db.tw/cn/Crackling_Barrier
 	["Crackling Palm"] = "霹雳掌", -- https://poe2db.tw/cn/Crackling_Palm
 	["Crater"] = "陨坑", -- https://poe2db.tw/cn/Crater
@@ -266,6 +284,7 @@ return {
 	["Culling Strike II"] = "终结 II", -- https://poe2db.tw/cn/Culling_Strike_II
 	["Culmination I"] = "登峰造极 I", -- https://poe2db.tw/cn/Culmination_I
 	["Culmination II"] = "登峰造极 II", -- https://poe2db.tw/cn/Culmination_II
+	["Curse on Block"] = "格挡时施放诅咒", -- https://poe2db.tw/cn/Curse_on_Block
 	["Cursed Ground"] = "诅咒之地", -- https://poe2db.tw/cn/Cursed_Ground
 	["Curtain Call"] = "华丽谢幕", -- https://poe2db.tw/cn/Curtain_Call
 	["Cyclone"] = "旋风斩", -- https://poe2db.tw/cn/Cyclone
@@ -278,6 +297,7 @@ return {
 	["Dart Traps"] = "飞镖陷阱", -- https://poe2db.tw/cn/Dart_Traps
 	["Dauntless"] = "不动如山", -- https://poe2db.tw/cn/Dauntless
 	["Daze"] = "恍惚", -- https://poe2db.tw/cn/Daze
+	["Dead Ringer"] = "亡者替身", -- https://poe2db.tw/cn/Dead_Ringer
 	["Deadly Herald"] = "致命之捷", -- https://poe2db.tw/cn/Deadly_Herald
 	["Deadly Poison I"] = "致命毒素 I", -- https://poe2db.tw/cn/Deadly_Poison_I
 	["Deadly Poison II"] = "致命毒素 II", -- https://poe2db.tw/cn/Deadly_Poison_II
@@ -303,6 +323,7 @@ return {
 	["Detonate"] = "引爆", -- https://poe2db.tw/cn/Detonate
 	["Detonate Dead"] = "爆灵术", -- https://poe2db.tw/cn/Detonate_Dead
 	["Detonate Living"] = "活体引爆", -- https://poe2db.tw/cn/Detonate_Living
+	["Detonate Minion"] = "引爆召唤生物", -- https://poe2db.tw/cn/Detonate_Minion
 	["Detonating Arrow"] = "爆破箭", -- https://poe2db.tw/cn/Detonating_Arrow
 	["Devour"] = "吞噬", -- https://poe2db.tw/cn/Devour
 	["Dialla's Desire"] = "达拉的渴望", -- https://poe2db.tw/cn/Diallas_Desire
@@ -363,6 +384,7 @@ return {
 	["Enervating Nova"] = "衰颓新星", -- https://poe2db.tw/cn/Enervating_Nova
 	["Enfeeble"] = "衰弱", -- https://poe2db.tw/cn/Enfeeble
 	["Engage"] = "迅猛突刺", -- https://poe2db.tw/cn/Engage
+	["Engulf in Darkness"] = "黑暗吞噬", -- https://poe2db.tw/cn/Engulf_in_Darkness
 	["Enraged Warcry I"] = "燃怒战吼 I", -- https://poe2db.tw/cn/Enraged_Warcry_I
 	["Enraged Warcry II"] = "燃怒战吼 II", -- https://poe2db.tw/cn/Enraged_Warcry_II
 	["Entangle"] = "纠缠", -- https://poe2db.tw/cn/Entangle
@@ -402,6 +424,7 @@ return {
 	["Exsanguinate"] = "赤炼魔光", -- https://poe2db.tw/cn/Exsanguinate
 	["Extraction"] = "萃取", -- https://poe2db.tw/cn/Extraction
 	["Eye of Winter"] = "凛冬之眼", -- https://poe2db.tw/cn/Eye_of_Winter
+	["Ezomyte Standard"] = "艾兹麦战旗", -- https://poe2db.tw/cn/Ezomyte_Standard
 	["Falling Thunder"] = "霹雳闪", -- https://poe2db.tw/cn/Falling_Thunder
 	["Fan The Flames I"] = "煽风点火 I", -- https://poe2db.tw/cn/Fan_The_Flames_I
 	["Fan The Flames II"] = "煽风点火II", -- https://poe2db.tw/cn/Fan_The_Flames_II
@@ -414,6 +437,7 @@ return {
 	["Feral Invocation"] = "野性召唤", -- https://poe2db.tw/cn/Feral_Invocation
 	["Ferocious Roar"] = "凶蛮咆哮", -- https://poe2db.tw/cn/Ferocious_Roar
 	["Ferocity"] = "狂暴", -- https://poe2db.tw/cn/Ferocity
+	["Fervent Cry"] = "狂热战吼", -- https://poe2db.tw/cn/Fervent_Cry
 	["Fiery Death"] = "炽灭", -- https://poe2db.tw/cn/Fiery_Death
 	["Find Weakness"] = "寻找弱点", -- https://poe2db.tw/cn/Find_Weakness
 	["Fire Attunement"] = "火焰协调", -- https://poe2db.tw/cn/Fire_Attunement
@@ -436,6 +460,7 @@ return {
 	["Flameblast"] = "烈焰爆破", -- https://poe2db.tw/cn/Flameblast
 	["Flamewalker"] = "火焰行者", -- https://poe2db.tw/cn/Flamewalker
 	["Flash Grenade"] = "闪光榴弹", -- https://poe2db.tw/cn/Flash_Grenade
+	["Flesh Chunks"] = "血肉块", -- https://poe2db.tw/cn/Flesh_Chunks
 	["Flicker Strike"] = "闪现打击", -- https://poe2db.tw/cn/Flicker_Strike
 	["Fluke"] = "运势", -- https://poe2db.tw/cn/Fluke
 	["Focused Curse"] = "聚焦诅咒", -- https://poe2db.tw/cn/Focused_Curse
@@ -443,6 +468,7 @@ return {
 	["Font of Blood"] = "血脉源泉", -- https://poe2db.tw/cn/Font_of_Blood
 	["Font of Mana"] = "魔力源泉", -- https://poe2db.tw/cn/Font_of_Mana
 	["Forge Hammer"] = "锻造之锤", -- https://poe2db.tw/cn/Forge_Hammer
+	["Forge of the Molten One"] = "熔岩者的锻炉", -- https://poe2db.tw/cn/Forge_of_the_Molten_One
 	["Fork"] = "分叉", -- https://poe2db.tw/cn/Fork
 	["Fortifying Cry"] = "坚韧战吼", -- https://poe2db.tw/cn/Fortifying_Cry
 	["Fortress I"] = "坚城 I", -- https://poe2db.tw/cn/Fortress_I
@@ -484,6 +510,7 @@ return {
 	["Gas Arrow"] = "瓦斯之箭", -- https://poe2db.tw/cn/Gas_Arrow
 	["Gas Grenade"] = "瓦斯榴弹", -- https://poe2db.tw/cn/Gas_Grenade
 	["Gathering Storm"] = "聚风雨", -- https://poe2db.tw/cn/Gathering_Storm
+	["Gelid Palm"] = "寒冰掌", -- https://poe2db.tw/cn/Gelid_Palm
 	["Gemini Surge"] = "双灵涌动", -- https://poe2db.tw/cn/Gemini_Surge
 	["Geyser"] = "间歇冰泉", -- https://poe2db.tw/cn/Geyser
 	["Ghost Dance"] = "幽灵舞步", -- https://poe2db.tw/cn/Ghost_Dance
@@ -495,7 +522,9 @@ return {
 	["Glorious Carnage"] = "光耀屠杀", -- https://poe2db.tw/cn/Glorious_Carnage
 	["Gorge"] = "狼吞虎咽", -- https://poe2db.tw/cn/Gorge
 	["Gouge"] = "穿凿", -- https://poe2db.tw/cn/Gouge
+	["Graven Stakes"] = "刻纹尖桩", -- https://poe2db.tw/cn/Graven_Stakes
 	["Greatwolf's Bane"] = "巨狼克星", -- https://poe2db.tw/cn/Greatwolfs_Bane
+	["Grenade"] = "榴弹", -- https://poe2db.tw/cn/Grenade
 	["Grim Bargain"] = "黑暗交易", -- https://poe2db.tw/cn/Grim_Bargain
 	["Grim Feast"] = "饕餮飨宴", -- https://poe2db.tw/cn/Grim_Feast
 	["Grim Pillars"] = "阴森之柱", -- https://poe2db.tw/cn/Grim_Pillars
@@ -538,6 +567,10 @@ return {
 	["Hex Bloom"] = "魔蛊绽放", -- https://poe2db.tw/cn/Hex_Bloom
 	["Hexblast"] = "魔蛊爆炸", -- https://poe2db.tw/cn/Hexblast
 	["High Velocity Rounds"] = "高速弹药", -- https://poe2db.tw/cn/High_Velocity_Rounds
+	["His Foul Emergence"] = "邪恶涌现", -- https://poe2db.tw/cn/His_Foul_Emergence
+	["His Scattering Calamity"] = "撒播血祸", -- https://poe2db.tw/cn/His_Scattering_Calamity
+	["His Vile Intrusion"] = "恶念侵染", -- https://poe2db.tw/cn/His_Vile_Intrusion
+	["His Winnowing Flame"] = "涤荡烈焰", -- https://poe2db.tw/cn/His_Winnowing_Flame
 	["Hit and Run"] = "连打带跑", -- https://poe2db.tw/cn/Hit_and_Run
 	["Hollow Focus"] = "虚空钟灵", -- https://poe2db.tw/cn/Hollow_Focus
 	["Hollow Form"] = "虚空魅影", -- https://poe2db.tw/cn/Hollow_Form
@@ -551,6 +584,7 @@ return {
 	["Hyrri's Draw"] = "西里之引", -- https://poe2db.tw/cn/Hyrris_Draw
 	["Ice Bite I"] = "霜咬 I", -- https://poe2db.tw/cn/Ice_Bite_I
 	["Ice Bite II"] = "霜咬 II", -- https://poe2db.tw/cn/Ice_Bite_II
+	["Ice Fragments"] = "冰霜碎片", -- https://poe2db.tw/cn/Ice_Fragments
 	["Ice Nova"] = "冰霜新星", -- https://poe2db.tw/cn/Ice_Nova
 	["Ice Shards"] = "冰屑", -- https://poe2db.tw/cn/Ice_Shards
 	["Ice Shot"] = "冰霜射击", -- https://poe2db.tw/cn/Ice_Shot
@@ -566,6 +600,7 @@ return {
 	["Immolate"] = "焚祭", -- https://poe2db.tw/cn/Immolate
 	["Impact Shockwave"] = "冲击震波", -- https://poe2db.tw/cn/Impact_Shockwave
 	["Impale"] = "穿刺", -- https://poe2db.tw/cn/Impale
+	["Impaling Blade"] = "穿刺之刃", -- https://poe2db.tw/cn/Impaling_Blade
 	["Impaling Blade I"] = "穿刺之刃 I", -- https://poe2db.tw/cn/Impaling_Blade_I
 	["Impaling Blade II"] = "穿刺之刃 II", -- https://poe2db.tw/cn/Impaling_Blade_II
 	["Impaling Blade III"] = "穿刺之刃 III", -- https://poe2db.tw/cn/Impaling_Blade_III
@@ -593,15 +628,19 @@ return {
 	["Into the Breach"] = "投身裂隙", -- https://poe2db.tw/cn/Into_the_Breach
 	["Iron Ward"] = "钢铁看守", -- https://poe2db.tw/cn/Iron_Ward
 	["Ixchel's Torment"] = "伊克切尔的折磨", -- https://poe2db.tw/cn/Ixchels_Torment
+	["Izaro's Prototype"] = "伊泽洛的原型", -- https://poe2db.tw/cn/Izaros_Prototype
 	["Jagged Edge"] = "锯齿锋刃", -- https://poe2db.tw/cn/Jagged_Edge
 	["Jagged Ground"] = "崎岖之地", -- https://poe2db.tw/cn/Jagged_Ground
+	["Kalguuran Standard"] = "卡古兰战旗", -- https://poe2db.tw/cn/Kalguuran_Standard
 	["Kalisa's Crescendo"] = "卡莉莎的强音", -- https://poe2db.tw/cn/Kalisas_Crescendo
 	["Kaom's Madness"] = "冈姆的疯狂", -- https://poe2db.tw/cn/Kaoms_Madness
+	["Karui Standard"] = "卡鲁战旗", -- https://poe2db.tw/cn/Karui_Standard
 	["Keeper of the Flame"] = "守焰者", -- https://poe2db.tw/cn/Keeper_of_the_Flame
 	["Kelari's Malediction"] = "凯拉里之诅咒", -- https://poe2db.tw/cn/Kelaris_Malediction
 	["Kelari, the Tainted Sands"] = "凯拉里，污秽沙暴", -- https://poe2db.tw/cn/Kelari%2C_the_Tainted_Sands
 	["Khatal's Rejuvenation"] = "卡哈塔的复苏", -- https://poe2db.tw/cn/Khatals_Rejuvenation
 	["Killing Palm"] = "终结掌", -- https://poe2db.tw/cn/Killing_Palm
+	["Kinetic Overload"] = "动能过载", -- https://poe2db.tw/cn/Kinetic_Overload
 	["Knockback"] = "击退", -- https://poe2db.tw/cn/Knockback
 	["Kulemak's Dominion"] = "库勒马克的统治", -- https://poe2db.tw/cn/Kulemaks_Dominion
 	["Kurgal's Leash"] = "古加尔的缰绳", -- https://poe2db.tw/cn/Kurgals_Leash
@@ -652,6 +691,7 @@ return {
 	["Malice"] = "怨毒", -- https://poe2db.tw/cn/Malice
 	["Maligaro's Extraction"] = "马雷格罗的萃取", -- https://poe2db.tw/cn/Maligaros_Extraction
 	["Malignant Growth"] = "恶性生长", -- https://poe2db.tw/cn/Malignant_Growth
+	["Mana Battery"] = "魔力蓄能", -- https://poe2db.tw/cn/Mana_Battery
 	["Mana Bounty"] = "魔力丰沛", -- https://poe2db.tw/cn/Mana_Bounty
 	["Mana Burst"] = "魔力迸发", -- https://poe2db.tw/cn/Mana_Burst
 	["Mana Drain"] = "魔力吸取", -- https://poe2db.tw/cn/Mana_Drain
@@ -661,6 +701,7 @@ return {
 	["Mana Tempest"] = "魔力风暴", -- https://poe2db.tw/cn/Mana_Tempest
 	["Manifest Weapon"] = "显化武器", -- https://poe2db.tw/cn/Manifest_Weapon
 	["Mantra of Destruction"] = "毁灭之兆", -- https://poe2db.tw/cn/Mantra_of_Destruction
+	["Maraketh Standard"] = "马拉克斯战旗", -- https://poe2db.tw/cn/Maraketh_Standard
 	["Mark for Death I"] = "死亡印记 I", -- https://poe2db.tw/cn/Mark_for_Death_I
 	["Mark for Death II"] = "死亡印记 II", -- https://poe2db.tw/cn/Mark_for_Death_II
 	["Mark of Siphoning I"] = "虹吸印记 I", -- https://poe2db.tw/cn/Mark_of_Siphoning_I
@@ -690,6 +731,7 @@ return {
 	["Molten Shower"] = "熔岩骤雨", -- https://poe2db.tw/cn/Molten_Shower
 	["Moment of Vulnerability"] = "脆弱瞬间", -- https://poe2db.tw/cn/Moment_of_Vulnerability
 	["Momentum"] = "动量", -- https://poe2db.tw/cn/Momentum
+	["Moonbeams"] = "月华碎影", -- https://poe2db.tw/cn/Moonbeams
 	["Morgana's Tempest"] = "莫甘娜的暴风", -- https://poe2db.tw/cn/Morganas_Tempest
 	["Mortar Cannon"] = "迫击大炮", -- https://poe2db.tw/cn/Mortar_Cannon
 	["Mountain's Wake"] = "山岳之醒", -- https://poe2db.tw/cn/Mountains_Wake
@@ -819,6 +861,7 @@ return {
 	["Rapid Casting I"] = "快速施法 I", -- https://poe2db.tw/cn/Rapid_Casting_I
 	["Rapid Casting II"] = "快速施法 II", -- https://poe2db.tw/cn/Rapid_Casting_II
 	["Rapid Clip"] = "快速箭匣", -- https://poe2db.tw/cn/Rapid_Clip
+	["Rapid Reposition"] = "快速换位", -- https://poe2db.tw/cn/Rapid_Reposition
 	["Rapid Shot"] = "快速射击", -- https://poe2db.tw/cn/Rapid_Shot
 	["Ratha's Assault"] = "拉莎的突袭", -- https://poe2db.tw/cn/Rathas_Assault
 	["Ravenous Swarm"] = "饕餮虫群", -- https://poe2db.tw/cn/Ravenous_Swarm
@@ -826,6 +869,7 @@ return {
 	["Reaper's Invocation"] = "收割祈求", -- https://poe2db.tw/cn/Reapers_Invocation
 	["Rearm I"] = "重新武装 I", -- https://poe2db.tw/cn/Rearm_I
 	["Rearm II"] = "重新武装 II", -- https://poe2db.tw/cn/Rearm_II
+	["Redirection"] = "借力打力", -- https://poe2db.tw/cn/Redirection
 	["Reflection"] = "镜像", -- https://poe2db.tw/cn/Reflection
 	["Refraction I"] = "折射 I", -- https://poe2db.tw/cn/Refraction_I
 	["Refraction II"] = "折射 II", -- https://poe2db.tw/cn/Refraction_II
@@ -883,6 +927,7 @@ return {
 	["Sand Blink"] = "沙之闪现", -- https://poe2db.tw/cn/Sand_Blink
 	["Sand Scour"] = "沙暴斩", -- https://poe2db.tw/cn/Sand_Scour
 	["Sand and Death"] = "黄沙与死亡", -- https://poe2db.tw/cn/Sand_and_Death
+	["Sand of the Dunes"] = "大漠之沙", -- https://poe2db.tw/cn/Sand_of_the_Dunes
 	["Sandblast"] = "流沙冲击", -- https://poe2db.tw/cn/Sandblast
 	["Sandstorm"] = "沙暴", -- https://poe2db.tw/cn/Sandstorm
 	["Sanguine Revelry"] = "嗜血狂宴", -- https://poe2db.tw/cn/Sanguine_Revelry
@@ -918,6 +963,7 @@ return {
 	["Shattering Parry"] = "碎裂招架", -- https://poe2db.tw/cn/Shattering_Parry
 	["Shattering Spite"] = "碎裂恶意", -- https://poe2db.tw/cn/Shattering_Spite
 	["Shield Charge"] = "重盾冲锋", -- https://poe2db.tw/cn/Shield_Charge
+	["Shield Throw"] = "盾牌投掷", -- https://poe2db.tw/cn/Shield_Throw
 	["Shield Wall"] = "盾墙", -- https://poe2db.tw/cn/Shield_Wall
 	["Shifting Rapid Casting"] = "变幻快速施法", -- https://poe2db.tw/cn/Shifting_Rapid_Casting
 	["Shock"] = "感电", -- https://poe2db.tw/cn/Shock
@@ -937,6 +983,7 @@ return {
 	["Siege Ballista"] = "攻城炮台", -- https://poe2db.tw/cn/Siege_Ballista
 	["Siege Cascade"] = "摧城倾泻", -- https://poe2db.tw/cn/Siege_Cascade
 	["Siege of Sands"] = "沙之围城", -- https://poe2db.tw/cn/Siege_of_Sands
+	["Siege of Time"] = "时之围城", -- https://poe2db.tw/cn/Siege_of_Time
 	["Sigil of Power"] = "威能法印", -- https://poe2db.tw/cn/Sigil_of_Power
 	["Silas' Hunger"] = "希拉斯的饥渴", -- https://poe2db.tw/cn/Silas_Hunger
 	["Sin's Lament"] = "罪孽的悲叹", -- https://poe2db.tw/cn/Sins_Lament
@@ -954,11 +1001,13 @@ return {
 	["Skeletal Warrior"] = "魔侍武士", -- https://poe2db.tw/cn/Skeletal_Warrior
 	["Skewer"] = "穿膛", -- https://poe2db.tw/cn/Skewer
 	["Skitterbots"] = "探测机兽", -- https://poe2db.tw/cn/Skitterbots
+	["Skittering Stone"] = "飞掠石", -- https://poe2db.tw/cn/Skittering_Stone
 	["Skittering Stone I"] = "飞掠石 I", -- https://poe2db.tw/cn/Skittering_Stone_I
 	["Skittering Stone II"] = "飞掠石 II", -- https://poe2db.tw/cn/Skittering_Stone_II
 	["Skyfall"] = "天降杀机", -- https://poe2db.tw/cn/Skyfall
 	["Slicing Winds"] = "凌迟之风", -- https://poe2db.tw/cn/Slicing_Winds
 	["Slow Potency"] = "减速效能", -- https://poe2db.tw/cn/Slow_Potency
+	["Smash to Smithereens"] = "碎甲崩灭", -- https://poe2db.tw/cn/Smash_to_Smithereens
 	["Snap"] = "激变", -- https://poe2db.tw/cn/Snap
 	["Snipe"] = "狙击", -- https://poe2db.tw/cn/Snipe
 	["Sniper's Mark"] = "狙击印记", -- https://poe2db.tw/cn/Snipers_Mark
@@ -966,6 +1015,7 @@ return {
 	["Solar Orb"] = "日曜球", -- https://poe2db.tw/cn/Solar_Orb
 	["Solerai's Spite"] = "索瑞的怨怒", -- https://poe2db.tw/cn/Solerais_Spite
 	["Sorcery Ward"] = "元素结界", -- https://poe2db.tw/cn/Sorcery_Ward
+	["Soul Crystal: {0}"] = "灵魂水晶：{0}", -- https://poe2db.tw/cn/Soul_Crystal%3A_%7B0%7D
 	["Soul Drain"] = "魂魔榨取", -- https://poe2db.tw/cn/Soul_Drain
 	["Soul Extraction"] = "灵魂萃取", -- https://poe2db.tw/cn/Soul_Extraction
 	["Soul Offering"] = "灵之奉献", -- https://poe2db.tw/cn/Soul_Offering
@@ -977,6 +1027,7 @@ return {
 	["Spectral Staggershot"] = "幻灵搓射", -- https://poe2db.tw/cn/Spectral_Staggershot
 	["Spectral Twinshot"] = "幻灵双射", -- https://poe2db.tw/cn/Spectral_Twinshot
 	["Spectral Volley"] = "灵体齐射", -- https://poe2db.tw/cn/Spectral_Volley
+	["Spectre: {0}"] = "灵体：{0}", -- https://poe2db.tw/cn/Spectre%3A_%7B0%7D
 	["Spell Cascade"] = "多重范围施法", -- https://poe2db.tw/cn/Spell_Cascade
 	["Spell Echo"] = "施法回响", -- https://poe2db.tw/cn/Spell_Echo
 	["Spell Totem"] = "法术图腾", -- https://poe2db.tw/cn/Spell_Totem
@@ -1005,6 +1056,7 @@ return {
 	["Stormcaller Arrow"] = "唤雷箭", -- https://poe2db.tw/cn/Stormcaller_Arrow
 	["Stormchain"] = "风暴连锁", -- https://poe2db.tw/cn/Stormchain
 	["Stormfire"] = "风暴之炎", -- https://poe2db.tw/cn/Stormfire
+	["Stormhunt"] = "风暴猎袭", -- https://poe2db.tw/cn/Stormhunt
 	["Streamlined Rounds"] = "流线弹药", -- https://poe2db.tw/cn/Streamlined_Rounds
 	["Strong Hearted"] = "强健心灵", -- https://poe2db.tw/cn/Strong_Hearted
 	["Stun I"] = "晕眩 I", -- https://poe2db.tw/cn/Stun_I
@@ -1013,6 +1065,7 @@ return {
 	["Styrn's Ferocity"] = "斯泰恩的凶残", -- https://poe2db.tw/cn/Styrns_Ferocity
 	["Styrn's Mountain"] = "斯泰恩的山岳", -- https://poe2db.tw/cn/Styrns_Mountain
 	["Subjugation"] = "强控", -- https://poe2db.tw/cn/Subjugation
+	["Sulphite Grenade"] = "亚硫酸榴弹", -- https://poe2db.tw/cn/Sulphite_Grenade
 	["Summon Infernal Hound"] = "召唤炽焰猎犬", -- https://poe2db.tw/cn/Summon_Infernal_Hound
 	["Summon Squire"] = "召唤侍从", -- https://poe2db.tw/cn/Summon_Squire
 	["Sunder"] = "大地震击", -- https://poe2db.tw/cn/Sunder
@@ -1038,6 +1091,7 @@ return {
 	["Temper Weapon"] = "淬炼武器", -- https://poe2db.tw/cn/Temper_Weapon
 	["Tempest Bell"] = "风雷钟", -- https://poe2db.tw/cn/Tempest_Bell
 	["Tempest Flurry"] = "风暴乱舞", -- https://poe2db.tw/cn/Tempest_Flurry
+	["Tempest of the Snowy Peaks"] = "雪峰风暴", -- https://poe2db.tw/cn/Tempest_of_the_Snowy_Peaks
 	["Temporal Chains"] = "时空锁链", -- https://poe2db.tw/cn/Temporal_Chains
 	["Temporal Rift"] = "时空裂隙", -- https://poe2db.tw/cn/Temporal_Rift
 	["The Stars Answer"] = "群星召唤", -- https://poe2db.tw/cn/The_Stars_Answer
@@ -1058,6 +1112,7 @@ return {
 	["Tornado Shot"] = "龙卷射击", -- https://poe2db.tw/cn/Tornado_Shot
 	["Toxic Domain"] = "毒性领域", -- https://poe2db.tw/cn/Toxic_Domain
 	["Toxic Growth"] = "剧毒增生", -- https://poe2db.tw/cn/Toxic_Growth
+	["Toxic Pustules"] = "剧毒芽孢", -- https://poe2db.tw/cn/Toxic_Pustules
 	["Trail of Caltrops"] = "铁蒺藜之路", -- https://poe2db.tw/cn/Trail_of_Caltrops
 	["Transience"] = "刹那", -- https://poe2db.tw/cn/Transience
 	["Trickster's Shard"] = "欺诈者碎片", -- https://poe2db.tw/cn/Tricksters_Shard
@@ -1085,6 +1140,7 @@ return {
 	["Urgent Totems III"] = "紧急图腾 III", -- https://poe2db.tw/cn/Urgent_Totems_III
 	["Uruk's Smelting"] = "厄罗克的熔炼术", -- https://poe2db.tw/cn/Uruks_Smelting
 	["Uul-Netol's Embrace"] = "乌尔尼多的拥抱", -- https://poe2db.tw/cn/Uul-Netols_Embrace
+	["Vaal Standard"] = "瓦尔战旗", -- https://poe2db.tw/cn/Vaal_Standard
 	["Valako's Charge"] = "瓦拉克怒冲", -- https://poe2db.tw/cn/Valakos_Charge
 	["Vampirism"] = "吸血主义", -- https://poe2db.tw/cn/Vampirism
 	["Vanguard I"] = "先锋 I", -- https://poe2db.tw/cn/Vanguard_I

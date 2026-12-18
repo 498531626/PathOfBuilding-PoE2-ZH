@@ -9,7 +9,7 @@ import subprocess
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
-PAGES = ("Skill_Gems", "Support_Gems", "Spirit_Gems", "Lineage_Supports")
+PAGES = ("Skill_Gems", "Support_Gems", "Spirit_Gems", "Lineage_Supports", "Gem", "Buff")
 SITE = "https://poe2db.tw"
 ENTRY = re.compile(r'<a class="gem(?:item|_[a-z]+)"[^>]*href="/(cn|us)/([^"/?#]+)"[^>]*>([^<]+)</a>')
 

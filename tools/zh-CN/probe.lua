@@ -16,6 +16,7 @@ local seen, started, saved = {}, nil, nil
 local modes={"IMPORT","NOTES","CONFIG","TREE","SKILLS","ITEMS","CALCS","PARTY","COMPARE"}
 local originalFrame=launch.OnFrame
 function launch:OnFrame()
+ if frame==0 then hideTestWindow() end
  originalFrame(self)
  frame=frame+1
  local ok,msg=pcall(function()
@@ -192,6 +193,22 @@ function launch:OnFrame()
      end
      self.updateAvailable=nil
      log("update source passed")
+     assert(self.zh.text("Do you have Adrenaline?"):find("肾上腺素"))
+     assert(self.zh.text("Is the enemy Unnerved?"):find("恐惧"))
+     assert(self.zh.text("Is the enemy covered in Frost?"):find("冰霜缠身"))
+     assert(self.zh.text("Enemy Skill Physical Overwhelm:"):find("物理镇压"))
+     assert(self.zh.text("Acidic Concoction")=="酸性灵药")
+     local id="Metadata/Monsters/LeagueAbyss/Lightless/Cocoon3Spectre"
+     build:OpenSpectreLibrary("spectre")
+     local source=main.popups[1].controls.source
+     assert(source:GetRowValue(1,1,id)=="暗光憎恶")
+     assert(source:DoesEntryMatchFilters("暗光憎恶",id,1))
+     assert(source:DoesEntryMatchFilters("lightless abomination",id,1))
+     assert(not source:DoesEntryMatchFilters("火球",id,1))
+     assert(build.data.minions[id].name=="Lightless Abomination")
+     assert(self.zh.monster("Unknown monster")=="Unknown monster（译名待核）")
+     main:ClosePopup()
+     log("monster library, bilingual search and config statuses passed")
      local convert=LoadModule("Modules/ChineseItem")
      local helmet=[[物品类别: 头盔
 稀有度: 稀有

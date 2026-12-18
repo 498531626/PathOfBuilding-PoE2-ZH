@@ -12,17 +12,24 @@ class UpgradeTest {
         string work=Path.Combine(root,"QA");
         string version="Modules/ChineseUpdate.lua";
         Directory.CreateDirectory(root);
-        ZipFile.ExtractToDirectory(archive,root);
+        bool fromRelease=args.Length==2;
+        ZipFile.ExtractToDirectory(fromRelease ? Path.GetFullPath(args[1]) : archive,root);
         Directory.CreateDirectory(work);
         Directory.CreateDirectory(Path.Combine(root,"Builds"));
         File.WriteAllText(Path.Combine(root,"Builds","example.xml"),"<sample/>");
         File.WriteAllText(Path.Combine(root,"Settings.xml"),"<settings/>");
         string marker=Path.Combine(root,version);
         string text=File.ReadAllText(marker);
-        string tag=Regex.Match(text,@"v\d+\.\d+\.\d+-zh\.\d+").Value;
-        string old="v0.0.0-zh.0";
-        File.WriteAllText(marker,text.Replace(tag,old));
-        File.Move(Path.Combine(root,"Update-"+tag+".exe"),Path.Combine(root,"Update-"+old+".exe"));
+        var pattern=new Regex(@"v\d+\.\d+\.\d+-zh\.\d+");
+        string tag=pattern.Match(Path.GetFileName(archive)).Value;
+        string old=pattern.Match(text).Value;
+        if (!fromRelease) {
+            old="v0.0.0-zh.0";
+            File.WriteAllText(marker,text.Replace(tag,old));
+            File.Move(Path.Combine(root,"Update-"+tag+".exe"),Path.Combine(root,"Update-"+old+".exe"));
+        }
+        if (old=="" || old==tag || !File.Exists(Path.Combine(root,"Update-"+old+".exe")))
+            throw new InvalidDataException("Invalid previous release");
         File.Copy(archive,Path.Combine(work,"package.zip"));
         Updater.Install(root,work,tag,Updater.Digest(archive));
         int checkedFiles=0;

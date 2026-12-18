@@ -57,7 +57,8 @@ end
 
 function MinionSearchListClass:DoesEntryMatchFilters(searchStr, minionId, filterMode)
 	if filterMode == 1 or filterMode == 3 then
-		local err, match = PCall(string.matchOrPattern, self.data.minions[minionId].name:lower(), searchStr)
+		local name = self.data.minions[minionId].name
+		local err, match = PCall(string.matchOrPattern, launch.zh.search(name, launch.zh.db.monsters[name] or name), searchStr)
 		if not err and match then
 			return true
 		end
@@ -65,7 +66,7 @@ function MinionSearchListClass:DoesEntryMatchFilters(searchStr, minionId, filter
 	if filterMode == 2 or filterMode == 3 then
 		for _, skillId in ipairs(self.data.minions[minionId].skillList) do
 			if self.data.skills[skillId] then
-				local err, match = PCall(string.matchOrPattern, self.data.skills[skillId].name:lower(), searchStr)
+				local err, match = PCall(string.matchOrPattern, launch.zh.search(self.data.skills[skillId].name), searchStr)
 				if not err and match then
 					return true
 				end
